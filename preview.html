@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopee Reviews — TalentHub</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/preview.css">
+</head>
+
+<body>
+
+    <!-- ── NAVBAR ── -->
+    <nav>
+        <div class="nav-inner">
+            <a href="home.html" class="logo">Talent<span class="logo-dot">Hub</span></a>
+            <div class="nav-search">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.35-4.35" />
+                </svg>
+                <input type="text" placeholder="Search companies, roles…">
+            </div>
+            <div class="nav-links">
+                <a href="home.html">Jobs</a>
+                <a href="#" class="active">Reviews</a>
+                <a href="#">Salaries</a>
+                <a href="#">Companies</a>
+                <a href="home.html#modal-login" class="btn btn-outline btn-sm">Sign In</a>
+                <a href="#modal-write" class="btn btn-accent btn-sm">Write a Review</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ── PAGE HERO ── -->
+    <section class="page-hero">
+        <div class="hero-grid"></div>
+        <div class="page-hero-inner">
+            <div class="breadcrumb">
+                <a href="home.html">Home</a>
+                <span>›</span><a href="#">Companies</a>
+                <span>›</span><span style="color:rgba(255,255,255,0.8);">Shopee</span>
+            </div>
+            <div class="company-profile-row">
+                <div class="company-logo-lg">S</div>
+                <div class="company-info-main">
+                    <div class="company-name-row">
+                        <h1>Shopee</h1>
+                        <span class="verified-badge">
+                            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            Verified
+                        </span>
+                    </div>
+                    <div class="company-meta-tags">
+                        <span class="meta-tag">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+                                <circle cx="12" cy="10" r="3" />
+                            </svg>
+                            Ho Chi Minh City, Vietnam
+                        </span>
+                        <span class="meta-tag">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <rect x="2" y="7" width="20" height="14" rx="2" />
+                                <path d="M16 7V5a2 2 0 00-4 0v2M8 7V5a2 2 0 00-4 0v2" />
+                            </svg>
+                            E-Commerce · Technology
+                        </span>
+                        <span class="meta-tag">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+                                <circle cx="9" cy="7" r="4" />
+                                <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
+                            </svg>
+                            5,001–10,000 employees
+                        </span>
+                        <span class="meta-tag">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                            </svg>
+                            Founded 2015
+                        </span>
+                    </div>
+                    <div class="hero-rating-summary">
+                        <div>
+                            <div class="rating-big">4.2</div>
+                            <div class="rating-stars-big">
+                                <span class="star-icon filled">★</span><span class="star-icon filled">★</span><span
+                                    class="star-icon filled">★</span><span class="star-icon filled">★</span><span
+                                    class="star-icon half">★</span>
+                            </div>
+                            <div class="rating-meta-text">Based on 1,284 reviews</div>
+                        </div>
+                        <div style="display:flex;flex-direction:column;gap:6px;">
+                            <div style="font-size:13px;color:rgba(255,255,255,0.7);"><span
+                                    style="color:var(--green);font-weight:700;">82%</span> recommend to a friend</div>
+                            <div style="font-size:13px;color:rgba(255,255,255,0.7);"><span
+                                    style="color:var(--accent);font-weight:700;">74%</span> positive CEO approval</div>
+                            <div style="font-size:13px;color:rgba(255,255,255,0.7);"><span
+                                    style="color:var(--gold);font-weight:700;">#12</span> Best Tech Companies 2025</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-cta-row">
+                    <a href="#modal-write" class="btn btn-accent">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <path d="M12 20h9" />
+                            <path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z" />
+                        </svg>
+                        Write a Review
+                    </a>
+                    <a href="home.html#jobs" class="btn btn-outline"
+                        style="color:#fff;border-color:rgba(255,255,255,0.3);">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="2" y="7" width="20" height="14" rx="2" />
+                            <path d="M16 7V5a2 2 0 00-4 0v2" />
+                        </svg>
+                        View Jobs (124)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── MAIN LAYOUT ── -->
+    <div class="main-layout">
+
+        <!-- ── REVIEWS FEED ── -->
+        <div class="reviews-col">
+
+            <!-- Filter / Sort Bar -->
+            <div class="filter-sort-bar">
+                <span>Filter:</span>
+                <input class="filter-radio" type="radio" name="rf" id="rf-all" checked>
+                <label class="filter-chip" for="rf-all">All Reviews</label>
+                <input class="filter-radio" type="radio" name="rf" id="rf-5">
+                <label class="filter-chip" for="rf-5">⭐ 5</label>
+                <input class="filter-radio" type="radio" name="rf" id="rf-4">
+                <label class="filter-chip" for="rf-4">⭐ 4</label>
+                <input class="filter-radio" type="radio" name="rf" id="rf-3">
+                <label class="filter-chip" for="rf-3">⭐ 3</label>
+                <input class="filter-radio" type="radio" name="rf" id="rf-12">
+                <label class="filter-chip" for="rf-12">⭐ 1–2</label>
+                <select class="sort-select">
+                    <option>Most Recent</option>
+                    <option>Most Helpful</option>
+                    <option>Highest Rated</option>
+                    <option>Lowest Rated</option>
+                </select>
+            </div>
+
+            <!-- REVIEW 1 — Featured -->
+            <div class="review-card">
+                <div class="featured-badge">⭐ Featured</div>
+                <div class="review-header">
+                    <div class="reviewer-avatar" style="background:linear-gradient(135deg,#667eea,#764ba2);">M</div>
+                    <div class="reviewer-info">
+                        <div class="review-stars"><span class="s f">★</span><span class="s f">★</span><span
+                                class="s f">★</span><span class="s f">★</span><span class="s f">★</span></div>
+                        <div class="reviewer-name">Minh Trần</div>
+                        <div class="reviewer-role">Senior Software Engineer <span class="sep">·</span> HCM City <span
+                                class="sep">·</span> Current Employee</div>
+                    </div>
+                    <div class="review-score-badge">5.0</div>
+                </div>
+                <div class="review-title">"Best career decision I ever made — fast-paced, impactful, and people-first"
+                </div>
+                <div class="review-body">Working at Shopee has genuinely transformed my career. The scale of challenges
+                    you get to tackle as an engineer is unmatched in Vietnam — you're shipping code that affects
+                    millions of users daily. The team culture is collaborative and there's a real meritocracy in
+                    promotions. Leadership is transparent about company direction and OKRs are well-aligned.</div>
+                <div class="pros-cons">
+                    <div class="pros-box"><strong><svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>Pros</strong>
+                        <p>World-class engineering culture, competitive equity packages, international exposure across
+                            SEA markets.</p>
+                    </div>
+                    <div class="cons-box"><strong><svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.5">
+                                <line x1="18" y1="6" x2="6" y2="18" />
+                                <line x1="6" y1="6" x2="18" y2="18" />
+                            </svg>Cons</strong>
+                        <p>Work-life balance can suffer during major campaigns like 11.11 or Payday sales. Expect crunch
+                            periods.</p>
+                    </div>
+                </div>
+                <div class="review-tags"><span class="review-tag">Great Culture</span><span class="review-tag">Career
+                        Growth</span><span class="review-tag">Competitive Pay</span><span class="review-tag">Remote
+                        Friendly</span></div>
+                <div class="review-footer">
+                    <div class="review-date">📅 April 12, 2025</div>
+                    <div class="review-helpful">
+                        <span class="helpful-label">Helpful?</span>
+                        <input class="helpful-check" type="checkbox" id="h1u"><label class="helpful-btn" for="h1u">👍
+                            47</label>
+                        <input class="helpful-check" type="checkbox" id="h1d"><label class="helpful-btn" for="h1d">👎
+                            3</label>
+                    </div>
+                </div>
+                <div class="employer-reply">
+                    <div class="reply-header">
+                        <div class="company-logo-lg"
+                            style="width:22px;height:22px;font-size:10px;border-radius:5px;background:var(--navy);color:#fff;">
+                            S</div>Shopee HR Team — Official Response
+                    </div>
+                    <div class="reply-body">Thank you so much for this thoughtful review, Minh! We're thrilled to hear
+                        about your positive experience. We acknowledge the campaign intensity — we're actively investing
+                        in better tooling and processes to help balance delivery with sustainability.</div>
+                </div>
+            </div>
+
+            <!-- REVIEW 2 -->
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="reviewer-avatar" style="background:linear-gradient(135deg,#f093fb,#f5576c);">L</div>
+                    <div class="reviewer-info">
+                        <div class="review-stars"><span class="s f">★</span><span class="s f">★</span><span
+                                class="s f">★</span><span class="s f">★</span><span class="s e">★</span></div>
+                        <div class="reviewer-name">Linh Phạm</div>
+                        <div class="reviewer-role">Product Manager <span class="sep">·</span> HCM City <span
+                                class="sep">·</span> Current Employee · 2 years</div>
+                    </div>
+                    <div class="review-score-badge">4.0</div>
+                </div>
+                <div class="review-title">"Incredibly fast growth opportunities, but you need to be self-driven"</div>
+                <div class="review-body">Shopee really does live up to its reputation as a launchpad for ambitious
+                    professionals. The product teams are well-resourced and data-driven decision making is core to how
+                    we work. My career progressed faster here than it ever could have at a traditional company. The
+                    internal mobility programs are excellent.</div>
+                <div class="pros-cons">
+                    <div class="pros-box"><strong><svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>Pros</strong>
+                        <p>Fast promotions, strong mentorship from senior PMs, data-rich environment, excellent
+                            healthcare benefits.</p>
+                    </div>
+                    <div class="cons-box"><strong><svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.5">
+                                <line x1="18" y1="6" x2="6" y2="18" />
+                                <line x1="6" y1="6" x2="18" y2="18" />
+                            </svg>Cons</strong>
+                        <p>Internal politics can slow down initiatives. Documentation culture is still maturing.
+                            Meetings overload in some teams.</p>
+                    </div>
+                </div>
+                <div class="review-tags"><span class="review-tag">Data-Driven</span><span class="review-tag">Growth
+                        Mindset</span><span class="review-tag">Good Benefits</span></div>
+                <div class="review-footer">
+                    <div class="review-date">📅 March 28, 2025</div>
+                    <div class="review-helpful">
+                        <span class="helpful-label">Helpful?</span>
+                        <input class="helpful-check" type="checkbox" id="h2u"><label class="helpful-btn" for="h2u">👍
+                            31</label>
+                        <input class="helpful-check" type="checkbox" id="h2d"><label class="helpful-btn" for="h2d">👎
+                            5</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- REVIEW 3 — Mixed -->
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="reviewer-avatar" style="background:linear-gradient(135deg,#4facfe,#00f2fe);">K</div>
+                    <div class="reviewer-info">
+                        <div class="review-stars"><span class="s f">★</span><span class="s f">★</span><span
+                                class="s f">★</span><span class="s e">★</span><span class="s e">★</span></div>
+                        <div class="reviewer-name">Khoa Nguyễn</div>
+                        <div class="reviewer-role">Data Analyst <span class="sep">·</span> Hanoi <span
+                                class="sep">·</span> Former Employee · 1.5 years</div>
+                    </div>
+                    <div class="review-score-badge" style="background:var(--gold);">3.0</div>
+                </div>
+                <div class="review-title">"Great brand name on your CV, mixed experience day-to-day"</div>
+                <div class="review-body">The Shopee name opens a lot of doors after you leave, and the technical
+                    exposure is genuinely impressive. However, my team suffered from high turnover, and onboarding was
+                    chaotic. Management was responsive to some concerns but slow to act on structural issues. Salary was
+                    competitive but equity vesting was opaque.</div>
+                <div class="pros-cons">
+                    <div class="pros-box"><strong><svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>Pros</strong>
+                        <p>Brand recognition, large-scale data infrastructure, good base salary, free lunch at office.
+                        </p>
+                    </div>
+                    <div class="cons-box"><strong><svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.5">
+                                <line x1="18" y1="6" x2="6" y2="18" />
+                                <line x1="6" y1="6" x2="18" y2="18" />
+                            </svg>Cons</strong>
+                        <p>High attrition in some teams, chaotic onboarding, unclear equity terms, reactive management
+                            style.</p>
+                    </div>
+                </div>
+                <div class="review-tags"><span class="review-tag">Brand Value</span><span class="review-tag">High
+                        Turnover</span><span class="review-tag">Big Data</span></div>
+                <div class="review-footer">
+                    <div class="review-date">📅 February 10, 2025</div>
+                    <div class="review-helpful">
+                        <span class="helpful-label">Helpful?</span>
+                        <input class="helpful-check" type="checkbox" id="h3u"><label class="helpful-btn" for="h3u">👍
+                            22</label>
+                        <input class="helpful-check" type="checkbox" id="h3d"><label class="helpful-btn" for="h3d">👎
+                            8</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- REVIEW 4 — Negative -->
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="reviewer-avatar" style="background:linear-gradient(135deg,#fa709a,#fee140);">A</div>
+                    <div class="reviewer-info">
+                        <div class="review-stars"><span class="s f">★</span><span class="s f">★</span><span
+                                class="s e">★</span><span class="s e">★</span><span class="s e">★</span></div>
+                        <div class="reviewer-name">An Vũ</div>
+                        <div class="reviewer-role">Operations Executive <span class="sep">·</span> HCM City <span
+                                class="sep">·</span> Former Employee · 8 months</div>
+                    </div>
+                    <div class="review-score-badge" style="background:#FF4E4E;">2.0</div>
+                </div>
+                <div class="review-title">"Intense pressure with little support for junior staff"</div>
+                <div class="review-body">The first few months were overwhelming with little formal guidance. KPIs were
+                    extremely aggressive with limited resources to hit them. Team leads varied wildly in quality — my
+                    direct manager was supportive but their manager created a toxic top-down pressure dynamic. Mental
+                    health resources existed on paper but weren't actively promoted.</div>
+                <div class="pros-cons">
+                    <div class="pros-box"><strong><svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>Pros</strong>
+                        <p>Salary above market, office facilities are excellent, strong employee resource groups and
+                            clubs.</p>
+                    </div>
+                    <div class="cons-box"><strong><svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.5">
+                                <line x1="18" y1="6" x2="6" y2="18" />
+                                <line x1="6" y1="6" x2="18" y2="18" />
+                            </svg>Cons</strong>
+                        <p>Burnout risk high, inconsistent management, aggressive OKRs for junior roles, limited
+                            psychological safety.</p>
+                    </div>
+                </div>
+                <div class="review-tags"><span class="review-tag">High Pressure</span><span class="review-tag">Burnout
+                        Risk</span><span class="review-tag">Good Salary</span></div>
+                <div class="review-footer">
+                    <div class="review-date">📅 January 5, 2025</div>
+                    <div class="review-helpful">
+                        <span class="helpful-label">Helpful?</span>
+                        <input class="helpful-check" type="checkbox" id="h4u"><label class="helpful-btn" for="h4u">👍
+                            58</label>
+                        <input class="helpful-check" type="checkbox" id="h4d"><label class="helpful-btn" for="h4d">👎
+                            12</label>
+                    </div>
+                </div>
+                <div class="employer-reply">
+                    <div class="reply-header">
+                        <div class="company-logo-lg"
+                            style="width:22px;height:22px;font-size:10px;border-radius:5px;background:var(--navy);color:#fff;">
+                            S</div>Shopee HR Team — Official Response
+                    </div>
+                    <div class="reply-body">Thank you for your candid feedback. We're sorry your experience didn't
+                        reflect the culture we strive for. We've recently launched a revamped People Manager Excellence
+                        program, and mental health days have been formalized in our 2025 benefits package.</div>
+                </div>
+            </div>
+
+            <!-- REVIEW 5 -->
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="reviewer-avatar" style="background:linear-gradient(135deg,#43e97b,#38f9d7);">T</div>
+                    <div class="reviewer-info">
+                        <div class="review-stars"><span class="s f">★</span><span class="s f">★</span><span
+                                class="s f">★</span><span class="s f">★</span><span class="s f">★</span></div>
+                        <div class="reviewer-name">Thảo Bùi</div>
+                        <div class="reviewer-role">UX Designer <span class="sep">·</span> HCM City <span
+                                class="sep">·</span> Current Employee · 3 years</div>
+                    </div>
+                    <div class="review-score-badge">5.0</div>
+                </div>
+                <div class="review-title">"Design team here is among the best in Southeast Asia"</div>
+                <div class="review-body">The design culture at Shopee has improved tremendously since 2022. We now have
+                    a proper design system, solid research infrastructure, and leadership that genuinely values UX as a
+                    business driver. I've grown from junior designer to lead in 3 years, something unheard of at other
+                    companies.</div>
+                <div class="pros-cons">
+                    <div class="pros-box"><strong><svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>Pros</strong>
+                        <p>Strong design system, Figma-first workflow, research budget, cross-functional respect,
+                            international design sprints.</p>
+                    </div>
+                    <div class="cons-box"><strong><svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.5">
+                                <line x1="18" y1="6" x2="6" y2="18" />
+                                <line x1="6" y1="6" x2="18" y2="18" />
+                            </svg>Cons</strong>
+                        <p>Cross-team alignment can be slow. Some legacy products are hard to redesign due to technical
+                            constraints.</p>
+                    </div>
+                </div>
+                <div class="review-tags"><span class="review-tag">Design System</span><span class="review-tag">UX
+                        Maturity</span><span class="review-tag">Leadership Support</span><span class="review-tag">Fast
+                        Promotion</span></div>
+                <div class="review-footer">
+                    <div class="review-date">📅 April 30, 2025</div>
+                    <div class="review-helpful">
+                        <span class="helpful-label">Helpful?</span>
+                        <input class="helpful-check" type="checkbox" id="h5u"><label class="helpful-btn" for="h5u">👍
+                            39</label>
+                        <input class="helpful-check" type="checkbox" id="h5d"><label class="helpful-btn" for="h5d">👎
+                            2</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <a href="#" class="page-btn">‹</a>
+                <a href="#" class="page-btn active">1</a>
+                <a href="#" class="page-btn">2</a>
+                <a href="#" class="page-btn">3</a>
+                <a href="#" class="page-btn">4</a>
+                <span style="color:var(--text-muted);font-size:14px;display:flex;align-items:center;">…</span>
+                <a href="#" class="page-btn">43</a>
+                <a href="#" class="page-btn">›</a>
+            </div>
+
+        </div><!-- /reviews-col -->
+
+        <!-- ── SIDEBAR ── -->
+        <aside class="sidebar">
+
+            <div class="write-review-cta">
+                <h3>Share your experience</h3>
+                <p>Help thousands of job seekers make informed decisions with your honest review.</p>
+                <a href="#modal-write" class="btn btn-accent"
+                    style="width:100%;justify-content:center;border-radius:12px;padding:12px;font-size:14px;display:flex;">✍️
+                    Write a Review</a>
+            </div>
+
+            <div class="rating-breakdown">
+                <h3>Rating Breakdown</h3>
+                <div class="bar-row"><span class="bar-label">Work–Life Balance</span>
+                    <div class="bar-track">
+                        <div class="bar-fill" style="width:72%"></div>
+                    </div><span class="bar-val">3.6</span>
+                </div>
+                <div class="bar-row"><span class="bar-label">Compensation</span>
+                    <div class="bar-track">
+                        <div class="bar-fill" style="width:86%"></div>
+                    </div><span class="bar-val">4.3</span>
+                </div>
+                <div class="bar-row"><span class="bar-label">Culture & Values</span>
+                    <div class="bar-track">
+                        <div class="bar-fill" style="width:82%"></div>
+                    </div><span class="bar-val">4.1</span>
+                </div>
+                <div class="bar-row"><span class="bar-label">Career Growth</span>
+                    <div class="bar-track">
+                        <div class="bar-fill" style="width:88%"></div>
+                    </div><span class="bar-val">4.4</span>
+                </div>
+                <div class="bar-row"><span class="bar-label">Management</span>
+                    <div class="bar-track">
+                        <div class="bar-fill" style="width:76%"></div>
+                    </div><span class="bar-val">3.8</span>
+                </div>
+                <div class="bar-row"><span class="bar-label">Diversity & Inc.</span>
+                    <div class="bar-track">
+                        <div class="bar-fill" style="width:80%"></div>
+                    </div><span class="bar-val">4.0</span>
+                </div>
+                <div class="sentiment-section">
+                    <div class="sentiment-title">Common Themes</div>
+                    <div class="sentiment-grid">
+                        <span class="sentiment-pill pos">✓ Fast growth</span>
+                        <span class="sentiment-pill pos">✓ Good pay</span>
+                        <span class="sentiment-pill pos">✓ Large scale</span>
+                        <span class="sentiment-pill pos">✓ Smart teams</span>
+                        <span class="sentiment-pill neg">✗ Work-life balance</span>
+                        <span class="sentiment-pill neg">✗ High pressure</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-card">
+                <h3>Company at a Glance</h3>
+                <div class="quick-stat-grid">
+                    <div class="quick-stat">
+                        <div class="quick-stat-num">4.2</div>
+                        <div class="quick-stat-lbl">Overall Rating</div>
+                    </div>
+                    <div class="quick-stat">
+                        <div class="quick-stat-num">1,284</div>
+                        <div class="quick-stat-lbl">Total Reviews</div>
+                    </div>
+                    <div class="quick-stat">
+                        <div class="quick-stat-num">82%</div>
+                        <div class="quick-stat-lbl">Recommend</div>
+                    </div>
+                    <div class="quick-stat">
+                        <div class="quick-stat-num">124</div>
+                        <div class="quick-stat-lbl">Open Roles</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-card">
+                <h3>Similar Companies</h3>
+                <a class="related-company" href="#">
+                    <div class="related-logo" style="background:#F5E6FF;color:#7C3AED;">L</div>
+                    <div class="related-info">
+                        <div class="related-name">Lazada</div>
+                        <div class="related-rating"><span class="related-star">★</span> 3.9 · 870 reviews</div>
+                    </div><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#CBD5E0" stroke-width="2">
+                        <path d="M9 18l6-6-6-6" />
+                    </svg>
+                </a>
+                <a class="related-company" href="#">
+                    <div class="related-logo" style="background:#E6F9F1;color:#059669;">G</div>
+                    <div class="related-info">
+                        <div class="related-name">Grab</div>
+                        <div class="related-rating"><span class="related-star">★</span> 4.1 · 1,102 reviews</div>
+                    </div><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#CBD5E0" stroke-width="2">
+                        <path d="M9 18l6-6-6-6" />
+                    </svg>
+                </a>
+                <a class="related-company" href="#">
+                    <div class="related-logo" style="background:#EEF2FF;color:#4F46E5;">T</div>
+                    <div class="related-info">
+                        <div class="related-name">Tiki</div>
+                        <div class="related-rating"><span class="related-star">★</span> 3.7 · 430 reviews</div>
+                    </div><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#CBD5E0" stroke-width="2">
+                        <path d="M9 18l6-6-6-6" />
+                    </svg>
+                </a>
+                <a class="related-company" href="#">
+                    <div class="related-logo" style="background:#FFF7ED;color:#EA580C;">V</div>
+                    <div class="related-info">
+                        <div class="related-name">VNG Corporation</div>
+                        <div class="related-rating"><span class="related-star">★</span> 4.3 · 612 reviews</div>
+                    </div><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#CBD5E0" stroke-width="2">
+                        <path d="M9 18l6-6-6-6" />
+                    </svg>
+                </a>
+            </div>
+
+            <div class="sidebar-card">
+                <h3>Browse by Topic</h3>
+                <div class="tag-cloud">
+                    <a href="#" class="cloud-tag">💰 Salary</a>
+                    <a href="#" class="cloud-tag">🏠 Remote Work</a>
+                    <a href="#" class="cloud-tag">👤 Management</a>
+                    <a href="#" class="cloud-tag">🏥 Benefits</a>
+                    <a href="#" class="cloud-tag">📈 Growth</a>
+                    <a href="#" class="cloud-tag">🎯 Culture</a>
+                    <a href="#" class="cloud-tag">🌍 Diversity</a>
+                    <a href="#" class="cloud-tag">⚖️ Work-Life</a>
+                </div>
+            </div>
+
+        </aside>
+    </div>
+
+    <!-- ── FOOTER ── -->
+    <footer style="background:var(--navy);padding:48px 2rem 28px;margin-top:2rem;">
+        <div style="max-width:1200px;margin:0 auto;">
+            <div style="display:flex;gap:3rem;flex-wrap:wrap;margin-bottom:36px;">
+                <div style="min-width:180px;">
+                    <a href="home.html" class="logo"
+                        style="color:#fff;margin-bottom:10px;display:flex;">Talent<span
+                            style="color:var(--accent);">Hub</span></a>
+                    <p style="font-size:13px;color:rgba(255,255,255,0.4);line-height:1.6;">The smartest way to find
+                        where you truly belong.</p>
+                </div>
+                <div style="flex:1;display:flex;gap:2.5rem;flex-wrap:wrap;justify-content:flex-end;">
+                    <div>
+                        <div
+                            style="font-size:12px;font-weight:700;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:12px;">
+                            For Job Seekers</div>
+                        <a href="#"
+                            style="display:block;color:rgba(255,255,255,0.55);text-decoration:none;font-size:13px;margin-bottom:8px;">Browse
+                            Jobs</a>
+                        <a href="#"
+                            style="display:block;color:rgba(255,255,255,0.55);text-decoration:none;font-size:13px;margin-bottom:8px;">Company
+                            Reviews</a>
+                        <a href="#"
+                            style="display:block;color:rgba(255,255,255,0.55);text-decoration:none;font-size:13px;margin-bottom:8px;">Salary
+                            Guide</a>
+                    </div>
+                    <div>
+                        <div
+                            style="font-size:12px;font-weight:700;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:12px;">
+                            For Employers</div>
+                        <a href="#"
+                            style="display:block;color:rgba(255,255,255,0.55);text-decoration:none;font-size:13px;margin-bottom:8px;">Post
+                            a Job</a>
+                        <a href="#"
+                            style="display:block;color:rgba(255,255,255,0.55);text-decoration:none;font-size:13px;margin-bottom:8px;">Employer
+                            Branding</a>
+                        <a href="#"
+                            style="display:block;color:rgba(255,255,255,0.55);text-decoration:none;font-size:13px;margin-bottom:8px;">Pricing</a>
+                    </div>
+                </div>
+            </div>
+            <div
+                style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.08);">
+                <span style="font-size:12px;color:rgba(255,255,255,0.3);">© 2025 TalentHub. All rights reserved.</span>
+                <div style="display:flex;gap:1.5rem;">
+                    <a href="#" style="color:rgba(255,255,255,0.4);text-decoration:none;font-size:12px;">Privacy</a>
+                    <a href="#" style="color:rgba(255,255,255,0.4);text-decoration:none;font-size:12px;">Terms</a>
+                    <a href="#" style="color:rgba(255,255,255,0.4);text-decoration:none;font-size:12px;">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ══ MODALS — CSS :target only, zero JS ══ -->
+
+    <!-- WRITE REVIEW -->
+    <div class="modal-overlay" id="modal-write">
+        <div class="modal">
+            <a href="#" class="modal-close">×</a>
+            <h2>Write a Review</h2>
+            <p>Your honest feedback helps others make better career decisions.</p>
+
+            <div class="form-group">
+                <label>Overall Rating</label>
+                <!-- RTL flex trick: stars render right-to-left so hover/checked highlights left siblings -->
+                <div style="display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:4px;">
+                    <input type="radio" name="stars" id="star5" style="display:none;">
+                    <label for="star5"
+                        style="font-size:30px;cursor:pointer;color:var(--surface2);transition:color 0.15s;"
+                        title="5 stars">★</label>
+                    <input type="radio" name="stars" id="star4" style="display:none;">
+                    <label for="star4"
+                        style="font-size:30px;cursor:pointer;color:var(--surface2);transition:color 0.15s;"
+                        title="4 stars">★</label>
+                    <input type="radio" name="stars" id="star3" style="display:none;">
+                    <label for="star3"
+                        style="font-size:30px;cursor:pointer;color:var(--surface2);transition:color 0.15s;"
+                        title="3 stars">★</label>
+                    <input type="radio" name="stars" id="star2" style="display:none;">
+                    <label for="star2"
+                        style="font-size:30px;cursor:pointer;color:var(--surface2);transition:color 0.15s;"
+                        title="2 stars">★</label>
+                    <input type="radio" name="stars" id="star1" style="display:none;">
+                    <label for="star1"
+                        style="font-size:30px;cursor:pointer;color:var(--surface2);transition:color 0.15s;"
+                        title="1 star">★</label>
+                </div>
+                <style>
+                    /* highlight checked star and all stars to its right (which are lower numbers in RTL layout) */
+                    #star5:checked~label {
+                        color: var(--gold) !important;
+                    }
+
+                    #star4:checked~label[for="star4"],
+                    #star4:checked~label[for="star3"],
+                    #star4:checked~label[for="star2"],
+                    #star4:checked~label[for="star1"] {
+                        color: var(--gold) !important;
+                    }
+
+                    #star3:checked~label[for="star3"],
+                    #star3:checked~label[for="star2"],
+                    #star3:checked~label[for="star1"] {
+                        color: var(--gold) !important;
+                    }
+
+                    #star2:checked~label[for="star2"],
+                    #star2:checked~label[for="star1"] {
+                        color: var(--gold) !important;
+                    }
+
+                    #star1:checked~label[for="star1"] {
+                        color: var(--gold) !important;
+                    }
+                </style>
+            </div>
+
+            <div class="form-group"><label>Job Title</label><input type="text"
+                    placeholder="e.g. Senior Software Engineer"></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px;">
+                <div class="form-group" style="margin-bottom:0"><label>Status</label>
+                    <select
+                        style="width:100%;padding:10px 14px;border-radius:var(--radius);border:1.5px solid var(--border);font-family:inherit;font-size:14px;outline:none;background:var(--white);color:var(--text-primary);">
+                        <option>Current Employee</option>
+                        <option>Former Employee</option>
+                        <option>Intern</option>
+                    </select>
+                </div>
+                <div class="form-group" style="margin-bottom:0"><label>Location</label><input type="text"
+                        placeholder="HCM City"></div>
+            </div>
+
+            <div class="form-group">
+                <label>Aspect Ratings</label>
+                <div class="aspect-ratings">
+                    <div class="aspect-item"><label>Work–Life Balance</label><input type="range" class="aspect-slider"
+                            min="1" max="5" step="0.5" value="3"></div>
+                    <div class="aspect-item"><label>Compensation</label><input type="range" class="aspect-slider"
+                            min="1" max="5" step="0.5" value="3"></div>
+                    <div class="aspect-item"><label>Culture</label><input type="range" class="aspect-slider" min="1"
+                            max="5" step="0.5" value="3"></div>
+                    <div class="aspect-item"><label>Management</label><input type="range" class="aspect-slider" min="1"
+                            max="5" step="0.5" value="3"></div>
+                </div>
+            </div>
+
+            <div class="form-group"><label>Review Title</label><input type="text"
+                    placeholder="Summarize your experience in one line"></div>
+            <div class="form-group"><label>Pros</label><textarea
+                    placeholder="What do you enjoy most about working here?"></textarea></div>
+            <div class="form-group"><label>Cons</label><textarea placeholder="What could be improved?"></textarea></div>
+            <div class="form-group"><label>Advice to Management (optional)</label><textarea
+                    placeholder="Any suggestions for leadership?"></textarea></div>
+            <div style="display:flex;gap:10px;margin-top:4px;">
+                <a href="#" class="btn btn-outline"
+                    style="flex:1;justify-content:center;border-radius:12px;padding:12px;display:flex;">Cancel</a>
+                <a href="#" class="btn btn-accent"
+                    style="flex:2;justify-content:center;border-radius:12px;padding:12px;color:var(--navy);display:flex;">Submit
+                    Review</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="modal-overlay" id="modal-login">
+        <div class="modal">
+            <a href="#" class="modal-close">×</a>
+            <h2>Welcome back</h2>
+            <p>Sign in to your TalentHub account</p>
+            <div class="form-group"><label>Email address</label><input type="email" placeholder="you@example.com"></div>
+            <div class="form-group"><label>Password</label><input type="password" placeholder="••••••••"></div>
+            <a href="#" class="btn btn-primary"
+                style="width:100%;justify-content:center;border-radius:10px;padding:12px;font-size:15px;display:flex;">Sign
+                In</a>
+        </div>
+    </div>
+
+</body>
+
+</html>

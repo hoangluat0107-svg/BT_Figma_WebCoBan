@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentHub — Find Your Dream Job</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/home.css">
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-inner">
+            <a href="#" class="logo">Talent<span class="logo-dot">Hub</span></a>
+            <div class="nav-search">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.35-4.35" />
+                </svg>
+                <input placeholder="Search jobs, companies...">
+            </div>
+            <div class="nav-links">
+                <a href="#jobs">Find Jobs</a>
+                <a href="#companies">Companies</a>
+                <a href="preview.html">Reviews</a>
+                <a href="#modal-login" class="btn btn-outline">Sign In</a>
+                <a href="#modal-signup" class="btn btn-accent">Get Started</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <div class="hero" id="home">
+        <div class="hero-grid"></div>
+        <div class="hero-inner">
+            <div class="hero-badge">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                </svg>
+                #1 Tech Job Platform in Vietnam
+            </div>
+            <h1>Find Your <span>Dream Career</span><br>Start Today</h1>
+            <p class="hero-sub">Connect with 5,000+ top companies. Discover roles that match your skills and ambitions.
+            </p>
+            <div class="hero-search-box">
+                <div class="hero-field">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8896A7" stroke-width="2">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.35-4.35" />
+                    </svg>
+                    <div><label>Job Title</label><input placeholder="e.g. Frontend Developer, Designer..."></div>
+                </div>
+                <div class="hero-divider"></div>
+                <div class="hero-field">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8896A7" stroke-width="2">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                        <circle cx="12" cy="10" r="3" />
+                    </svg>
+                    <div><label>Location</label><input placeholder="Ho Chi Minh City, Hanoi..."></div>
+                </div>
+                <div class="hero-divider"></div>
+                <div class="hero-field">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8896A7" stroke-width="2">
+                        <rect x="2" y="7" width="20" height="14" rx="2" />
+                        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                    </svg>
+                    <div><label>Category</label><input placeholder="Technology, Marketing..."></div>
+                </div>
+                <a href="#jobs" class="btn btn-primary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.35-4.35" />
+                    </svg>
+                    Search
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div>
+                    <div class="hero-stat-val">12,400+</div>
+                    <div class="hero-stat-lbl">Active Jobs</div>
+                </div>
+                <div>
+                    <div class="hero-stat-val">5,200+</div>
+                    <div class="hero-stat-lbl">Companies</div>
+                </div>
+                <div>
+                    <div class="hero-stat-val">2.4M+</div>
+                    <div class="hero-stat-lbl">Candidates</div>
+                </div>
+                <div>
+                    <div class="hero-stat-val">98%</div>
+                    <div class="hero-stat-lbl">Satisfaction Rate</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TRENDING TAGS -->
+    <div class="tag-section">
+        <div class="tag-inner">
+            <span class="tag-label">Trending:</span>
+            <input class="tag-radio" type="radio" name="trending" id="t-all" checked>
+            <label class="tag" for="t-all">All</label>
+            <input class="tag-radio" type="radio" name="trending" id="t-remote">
+            <label class="tag" for="t-remote">Remote</label>
+            <input class="tag-radio" type="radio" name="trending" id="t-fe">
+            <label class="tag" for="t-fe">Frontend</label>
+            <input class="tag-radio" type="radio" name="trending" id="t-be">
+            <label class="tag" for="t-be">Backend</label>
+            <input class="tag-radio" type="radio" name="trending" id="t-fs">
+            <label class="tag" for="t-fs">Fullstack</label>
+            <input class="tag-radio" type="radio" name="trending" id="t-ai">
+            <label class="tag" for="t-ai">AI / ML</label>
+            <input class="tag-radio" type="radio" name="trending" id="t-data">
+            <label class="tag" for="t-data">Data Science</label>
+            <input class="tag-radio" type="radio" name="trending" id="t-devops">
+            <label class="tag" for="t-devops">DevOps</label>
+            <input class="tag-radio" type="radio" name="trending" id="t-pm">
+            <label class="tag" for="t-pm">Product Manager</label>
+            <input class="tag-radio" type="radio" name="trending" id="t-ux">
+            <label class="tag" for="t-ux">UI/UX</label>
+        </div>
+    </div>
+
+    <!-- CATEGORIES -->
+    <section style="background: var(--surface);">
+        <div class="section-inner">
+            <div class="section-head">
+                <h2 class="section-title">Browse by <span>Category</span></h2>
+                <a href="#" class="section-link">All categories →</a>
+            </div>
+            <div class="cat-grid">
+                <a href="#jobs" class="cat-card">
+                    <div class="cat-icon" style="background:#E8F5FD;">💻</div>
+                    <div class="cat-name">Engineering</div>
+                    <div class="cat-count">3,214 jobs</div>
+                </a>
+                <a href="#jobs" class="cat-card">
+                    <div class="cat-icon" style="background:#FFF3E0;">🎨</div>
+                    <div class="cat-name">Design</div>
+                    <div class="cat-count">1,087 jobs</div>
+                </a>
+                <a href="#jobs" class="cat-card">
+                    <div class="cat-icon" style="background:#F3E5F5;">📊</div>
+                    <div class="cat-name">Data &amp; AI</div>
+                    <div class="cat-count">892 jobs</div>
+                </a>
+                <a href="#jobs" class="cat-card">
+                    <div class="cat-icon" style="background:#E8F5E9;">📈</div>
+                    <div class="cat-name">Marketing</div>
+                    <div class="cat-count">764 jobs</div>
+                </a>
+                <a href="#jobs" class="cat-card">
+                    <div class="cat-icon" style="background:#FCE4EC;">🤝</div>
+                    <div class="cat-name">Sales</div>
+                    <div class="cat-count">612 jobs</div>
+                </a>
+                <a href="#jobs" class="cat-card">
+                    <div class="cat-icon" style="background:#E0F7FA;">☁️</div>
+                    <div class="cat-name">DevOps</div>
+                    <div class="cat-count">438 jobs</div>
+                </a>
+                <a href="#jobs" class="cat-card">
+                    <div class="cat-icon" style="background:#FFF8E1;">💼</div>
+                    <div class="cat-name">Product</div>
+                    <div class="cat-count">374 jobs</div>
+                </a>
+                <a href="#jobs" class="cat-card">
+                    <div class="cat-icon" style="background:#F1F8E9;">🔒</div>
+                    <div class="cat-name">Security</div>
+                    <div class="cat-count">219 jobs</div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED JOBS -->
+    <section id="jobs">
+        <div style="max-width:1200px; margin:0 auto;">
+            <div class="section-head">
+                <h2 class="section-title">Featured <span>Jobs</span></h2>
+            </div>
+            <div class="jobs-layout">
+                <!-- FILTER PANEL -->
+                <div class="filter-panel">
+                    <div class="filter-title">Filters <a href="#jobs" class="filter-clear">Clear all</a></div>
+                    <div class="filter-group">
+                        <div class="filter-group-label">Job Type</div>
+                        <label class="checkbox-item"><input type="checkbox" checked><span>Full-time <span
+                                    class="checkbox-count">4,211</span></span></label>
+                        <label class="checkbox-item"><input type="checkbox"><span>Part-time <span
+                                    class="checkbox-count">782</span></span></label>
+                        <label class="checkbox-item"><input type="checkbox"><span>Contract <span
+                                    class="checkbox-count">1,043</span></span></label>
+                        <label class="checkbox-item"><input type="checkbox"><span>Internship <span
+                                    class="checkbox-count">328</span></span></label>
+                    </div>
+                    <div class="filter-group">
+                        <div class="filter-group-label">Work Mode</div>
+                        <label class="checkbox-item"><input type="checkbox" checked><span>On-site <span
+                                    class="checkbox-count">5,600</span></span></label>
+                        <label class="checkbox-item"><input type="checkbox" checked><span>Remote <span
+                                    class="checkbox-count">2,100</span></span></label>
+                        <label class="checkbox-item"><input type="checkbox"><span>Hybrid <span
+                                    class="checkbox-count">3,400</span></span></label>
+                    </div>
+                    <div class="filter-group">
+                        <div class="filter-group-label">Experience Level</div>
+                        <label class="checkbox-item"><input type="checkbox"><span>Fresher (0–1 yr)</span></label>
+                        <label class="checkbox-item"><input type="checkbox" checked><span>Junior (1–3
+                                yrs)</span></label>
+                        <label class="checkbox-item"><input type="checkbox" checked><span>Mid (3–5 yrs)</span></label>
+                        <label class="checkbox-item"><input type="checkbox"><span>Senior (5+ yrs)</span></label>
+                    </div>
+                    <div class="filter-group">
+                        <div class="filter-group-label">Salary Range (USD/mo)</div>
+                        <input type="range" class="range-slider" min="0" max="5000" value="3000">
+                        <div class="range-labels"><span>$0</span><span>$5,000</span></div>
+                    </div>
+                    <div class="filter-group">
+                        <div class="filter-group-label">Industry</div>
+                        <label class="checkbox-item"><input type="checkbox" checked><span>Technology</span></label>
+                        <label class="checkbox-item"><input type="checkbox"><span>Finance</span></label>
+                        <label class="checkbox-item"><input type="checkbox"><span>E-commerce</span></label>
+                        <label class="checkbox-item"><input type="checkbox"><span>Healthtech</span></label>
+                        <label class="checkbox-item"><input type="checkbox"><span>Education</span></label>
+                    </div>
+                    <a href="#jobs" class="btn btn-primary"
+                        style="width:100%; justify-content:center; border-radius:var(--radius); display:flex;">Apply
+                        Filters</a>
+                </div>
+
+                <!-- JOB LIST -->
+                <div>
+                    <div class="sort-bar">
+                        <div class="sort-bar-left"><strong>12,400</strong> jobs found</div>
+                        <select class="sort-select">
+                            <option>Most Relevant</option>
+                            <option>Newest First</option>
+                            <option>Highest Salary</option>
+                            <option>Most Applied</option>
+                        </select>
+                    </div>
+                    <div class="jobs-feed">
+
+                        <a href="#modal-apply" class="job-card">
+                            <div class="job-card-top">
+                                <div style="display:flex;gap:12px;align-items:flex-start">
+                                    <div class="company-logo" style="background:#E3F2FD;color:#1565C0;">S</div>
+                                    <div>
+                                        <div class="job-title">Senior Frontend Engineer</div>
+                                        <div class="job-company">Shopee · Ho Chi Minh City</div>
+                                    </div>
+                                </div>
+                                <label class="bookmark-wrap" onclick="event.preventDefault()">
+                                    <input class="bookmark-check" type="checkbox">
+                                    <span class="bookmark-btn"><svg width="14" height="14" viewBox="0 0 24 24"
+                                            fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+                                        </svg></span>
+                                </label>
+                            </div>
+                            <div class="job-tags"><span class="job-tag hot">🔥 Hot</span><span
+                                    class="job-tag">React</span><span class="job-tag">TypeScript</span><span
+                                    class="job-tag">Node.js</span><span class="job-tag remote">Remote OK</span></div>
+                            <div class="job-card-footer">
+                                <div class="job-salary">$3,000 – $4,500/mo</div>
+                                <div class="job-meta">Posted 2 days ago · 214 applicants</div>
+                            </div>
+                        </a>
+
+                        <a href="#modal-apply" class="job-card">
+                            <div class="job-card-top">
+                                <div style="display:flex;gap:12px;align-items:flex-start">
+                                    <div class="company-logo" style="background:#F3E5F5;color:#6A1B9A;">V</div>
+                                    <div>
+                                        <div class="job-title">Backend Engineer (Python / Go)</div>
+                                        <div class="job-company">VNG Corporation · Hanoi</div>
+                                    </div>
+                                </div>
+                                <label class="bookmark-wrap" onclick="event.preventDefault()">
+                                    <input class="bookmark-check" type="checkbox">
+                                    <span class="bookmark-btn"><svg width="14" height="14" viewBox="0 0 24 24"
+                                            fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+                                        </svg></span>
+                                </label>
+                            </div>
+                            <div class="job-tags"><span class="job-tag new">✨ New</span><span
+                                    class="job-tag">Python</span><span class="job-tag">Go</span><span
+                                    class="job-tag">PostgreSQL</span><span class="job-tag">Kubernetes</span></div>
+                            <div class="job-card-footer">
+                                <div class="job-salary">$2,500 – $4,000/mo</div>
+                                <div class="job-meta">Posted 1 day ago · 87 applicants</div>
+                            </div>
+                        </a>
+
+                        <a href="#modal-apply" class="job-card">
+                            <div class="job-card-top">
+                                <div style="display:flex;gap:12px;align-items:flex-start">
+                                    <div class="company-logo" style="background:#FFF3E0;color:#E65100;">M</div>
+                                    <div>
+                                        <div class="job-title">Product Designer (UX/UI)</div>
+                                        <div class="job-company">MoMo · Ho Chi Minh City</div>
+                                    </div>
+                                </div>
+                                <label class="bookmark-wrap" onclick="event.preventDefault()">
+                                    <input class="bookmark-check" type="checkbox">
+                                    <span class="bookmark-btn"><svg width="14" height="14" viewBox="0 0 24 24"
+                                            fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+                                        </svg></span>
+                                </label>
+                            </div>
+                            <div class="job-tags"><span class="job-tag">Figma</span><span class="job-tag">Design
+                                    Systems</span><span class="job-tag">Prototyping</span><span
+                                    class="job-tag remote">Hybrid</span></div>
+                            <div class="job-card-footer">
+                                <div class="job-salary">$2,000 – $3,200/mo</div>
+                                <div class="job-meta">Posted 3 days ago · 156 applicants</div>
+                            </div>
+                        </a>
+
+                        <a href="#modal-apply" class="job-card">
+                            <div class="job-card-top">
+                                <div style="display:flex;gap:12px;align-items:flex-start">
+                                    <div class="company-logo" style="background:#E8F5E9;color:#1B5E20;">T</div>
+                                    <div>
+                                        <div class="job-title">Data Engineer (BigQuery / dbt)</div>
+                                        <div class="job-company">Tiki · Ho Chi Minh City</div>
+                                    </div>
+                                </div>
+                                <label class="bookmark-wrap" onclick="event.preventDefault()">
+                                    <input class="bookmark-check" type="checkbox">
+                                    <span class="bookmark-btn"><svg width="14" height="14" viewBox="0 0 24 24"
+                                            fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+                                        </svg></span>
+                                </label>
+                            </div>
+                            <div class="job-tags"><span class="job-tag hot">🔥 Hot</span><span
+                                    class="job-tag">BigQuery</span><span class="job-tag">dbt</span><span
+                                    class="job-tag">Airflow</span><span class="job-tag remote">Remote OK</span></div>
+                            <div class="job-card-footer">
+                                <div class="job-salary">$2,800 – $4,200/mo</div>
+                                <div class="job-meta">Posted 5 days ago · 322 applicants</div>
+                            </div>
+                        </a>
+
+                        <a href="#modal-apply" class="job-card">
+                            <div class="job-card-top">
+                                <div style="display:flex;gap:12px;align-items:flex-start">
+                                    <div class="company-logo" style="background:#FCE4EC;color:#880E4F;">Z</div>
+                                    <div>
+                                        <div class="job-title">DevOps / Cloud Engineer</div>
+                                        <div class="job-company">Zalo Group · Da Nang</div>
+                                    </div>
+                                </div>
+                                <label class="bookmark-wrap" onclick="event.preventDefault()">
+                                    <input class="bookmark-check" type="checkbox">
+                                    <span class="bookmark-btn"><svg width="14" height="14" viewBox="0 0 24 24"
+                                            fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+                                        </svg></span>
+                                </label>
+                            </div>
+                            <div class="job-tags"><span class="job-tag new">✨ New</span><span
+                                    class="job-tag">AWS</span><span class="job-tag">Terraform</span><span
+                                    class="job-tag">CI/CD</span></div>
+                            <div class="job-card-footer">
+                                <div class="job-salary">$2,500 – $3,800/mo</div>
+                                <div class="job-meta">Posted today · 43 applicants</div>
+                            </div>
+                        </a>
+
+                        <div style="text-align:center; margin-top:24px;">
+                            <a href="#jobs" class="btn btn-outline">Load more jobs</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TOP COMPANIES -->
+    <section id="companies" style="background: var(--surface);">
+        <div class="section-inner">
+            <div class="section-head">
+                <h2 class="section-title">Top <span>Companies</span> Hiring</h2>
+                <a href="#" class="section-link">View all →</a>
+            </div>
+            <div class="company-grid">
+                <a href="../reviews/index.html" class="company-card">
+                    <div class="logo-big" style="background:#E3F2FD;color:#1565C0;">S</div>
+                    <div class="company-name">Shopee</div>
+                    <div class="company-industry">E-commerce · Tech</div><span class="company-openings">142
+                        openings</span>
+                </a>
+                <a href="#" class="company-card">
+                    <div class="logo-big" style="background:#F3E5F5;color:#6A1B9A;">V</div>
+                    <div class="company-name">VNG Corp</div>
+                    <div class="company-industry">Internet · Gaming</div><span class="company-openings">89
+                        openings</span>
+                </a>
+                <a href="#" class="company-card">
+                    <div class="logo-big" style="background:#FFF3E0;color:#E65100;">M</div>
+                    <div class="company-name">MoMo</div>
+                    <div class="company-industry">Fintech · Payments</div><span class="company-openings">67
+                        openings</span>
+                </a>
+                <a href="#" class="company-card">
+                    <div class="logo-big" style="background:#E8F5E9;color:#1B5E20;">T</div>
+                    <div class="company-name">Tiki</div>
+                    <div class="company-industry">E-commerce</div><span class="company-openings">54 openings</span>
+                </a>
+                <a href="#" class="company-card">
+                    <div class="logo-big" style="background:#FCE4EC;color:#880E4F;">G</div>
+                    <div class="company-name">Grab</div>
+                    <div class="company-industry">Super App · Tech</div><span class="company-openings">118
+                        openings</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section>
+        <div class="section-inner">
+            <div class="section-head">
+                <h2 class="section-title">Success <span>Stories</span></h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Found my dream role at Shopee within 3 weeks. The job matching is
+                        incredibly accurate — every recommendation felt hand-picked for me."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar" style="background:#E3F2FD;color:#1565C0;">LM</div>
+                        <div>
+                            <div class="author-name">Linh Minh</div>
+                            <div class="author-role">Senior Engineer · Shopee</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"TalentHub's salary insights helped me negotiate a 40% raise. I finally
+                        knew my market value. The data is gold."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar" style="background:#F3E5F5;color:#6A1B9A;">TH</div>
+                        <div>
+                            <div class="author-name">Tuấn Hùng</div>
+                            <div class="author-role">Product Manager · MoMo</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★☆</div>
+                    <p class="testimonial-text">"As a fresher, I was worried no one would reply. TalentHub connected me
+                        to companies seeking junior talent. First job in 2 months!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar" style="background:#E8F5E9;color:#1B5E20;">NT</div>
+                        <div>
+                            <div class="author-name">Ngọc Thảo</div>
+                            <div class="author-role">Junior Dev · Tiki</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA BANNER -->
+    <section style="padding-top:0;">
+        <div class="section-inner">
+            <div class="cta-banner">
+                <div class="cta-text">
+                    <h2>Ready to land your next big role?</h2>
+                    <p>Create a free profile, get matched with top companies, and start applying in minutes.</p>
+                </div>
+                <div class="cta-actions">
+                    <a href="#modal-signup" class="btn btn-accent">Create Free Profile</a>
+                    <a href="#modal-employer" class="btn btn-outline"
+                        style="color:#fff;border-color:rgba(255,255,255,0.3);">Post a Job</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="#" class="logo">Talent<span class="logo-dot">Hub</span></a>
+                    <p>Vietnam's premier tech job platform. Connecting the best talent with the best companies since
+                        2020.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>For Candidates</h4>
+                    <a href="#">Browse Jobs</a><a href="#">Salary Insights</a><a href="#">Career Advice</a><a
+                        href="#">CV Builder</a><a href="#">Learning Hub</a>
+                </div>
+                <div class="footer-col">
+                    <h4>For Employers</h4>
+                    <a href="#">Post a Job</a><a href="#">Search Candidates</a><a href="#">Employer Branding</a><a
+                        href="#">Pricing Plans</a><a href="#">Hire Remote</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <a href="#">About Us</a><a href="#">Careers</a><a href="#">Blog</a><a href="#">Press</a><a
+                        href="#">Contact</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2025 TalentHub. All rights reserved.</span>
+                <div style="display:flex;gap:1.5rem;"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookie
+                        Policy</a></div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODALS — CSS :target (no JavaScript) -->
+
+    <div class="modal-overlay" id="modal-login">
+        <div class="modal">
+            <a href="#" class="modal-close">×</a>
+            <h2>Welcome back</h2>
+            <p>Sign in to your TalentHub account</p>
+            <div class="form-group"><label>Email address</label><input type="email" placeholder="you@example.com"></div>
+            <div class="form-group"><label>Password</label><input type="password" placeholder="••••••••"></div>
+            <a href="#" class="btn btn-primary modal-btn">Sign In</a>
+            <div class="divider">or continue with</div>
+            <div class="social-login"><button class="social-btn">🌐 Google</button><button class="social-btn">💼
+                    LinkedIn</button></div>
+            <p class="modal-link">Don't have an account? <a href="#modal-signup">Sign up free</a></p>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-signup">
+        <div class="modal">
+            <a href="#" class="modal-close">×</a>
+            <h2>Create your profile</h2>
+            <p>Join 2.4 million candidates on TalentHub</p>
+            <div class="name-grid">
+                <div class="form-group"><label>First name</label><input type="text" placeholder="Linh"></div>
+                <div class="form-group"><label>Last name</label><input type="text" placeholder="Nguyen"></div>
+            </div>
+            <div class="form-group" style="margin-top:16px;"><label>Email address</label><input type="email"
+                    placeholder="linh@example.com"></div>
+            <div class="form-group"><label>Password</label><input type="password" placeholder="At least 8 characters">
+            </div>
+            <a href="#" class="btn btn-accent modal-btn" style="color:var(--navy);">Create Free Account</a>
+            <div class="divider">or sign up with</div>
+            <div class="social-login"><button class="social-btn">🌐 Google</button><button class="social-btn">💼
+                    LinkedIn</button></div>
+            <p class="modal-link">Already have an account? <a href="#modal-login">Sign in</a></p>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-apply">
+        <div class="modal">
+            <a href="#" class="modal-close">×</a>
+            <h2>Apply for this role</h2>
+            <p>Your profile will be sent directly to the hiring team</p>
+            <div class="apply-preview">
+                <div class="company-logo" style="background:#E3F2FD;color:#1565C0;">S</div>
+                <div>
+                    <div style="font-weight:600;font-size:15px;color:var(--navy)">Senior Frontend Engineer</div>
+                    <div style="font-size:13px;color:var(--text-muted)">Shopee · Ho Chi Minh City · $3,000–$4,500/mo
+                    </div>
+                </div>
+            </div>
+            <div class="form-group"><label>Your CV / Resume</label><input type="text"
+                    placeholder="Upload or paste Google Drive link..."></div>
+            <div class="form-group"><label>Cover letter (optional)</label><textarea
+                    placeholder="Why are you a great fit for this role?"></textarea></div>
+            <a href="#" class="btn btn-primary modal-btn">Submit Application</a>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-employer">
+        <div class="modal">
+            <a href="#" class="modal-close">×</a>
+            <h2>Post a Job</h2>
+            <p>Reach thousands of qualified candidates today</p>
+            <div class="form-group"><label>Company name</label><input type="text" placeholder="Your company"></div>
+            <div class="form-group"><label>Job title</label><input type="text"
+                    placeholder="e.g. Senior React Developer"></div>
+            <div class="form-group"><label>Work email</label><input type="email" placeholder="hr@company.com"></div>
+            <a href="#" class="btn btn-accent modal-btn" style="color:var(--navy);">Get Started — It's Free</a>
+        </div>
+    </div>
+
+</body>
+
+</html>
