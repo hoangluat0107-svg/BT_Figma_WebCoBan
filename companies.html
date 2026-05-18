@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top Companies — TalentHub</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/index.css">
+    <style>
+        .companies-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 48px 2rem 80px;
+        }
+        .page-header {
+            margin-bottom: 48px;
+            text-align: center;
+        }
+        .page-header h1 {
+            font-family: 'Sora', sans-serif;
+            font-size: 38px;
+            color: var(--navy);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+        .page-header h1 span {
+            color: var(--accent);
+        }
+        .page-header p {
+            color: var(--text-secondary);
+            font-size: 16px;
+            max-width: 650px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        /* Section Title Style */
+        .sub-section-title {
+            font-family: 'Sora', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-top: 56px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .sub-section-title span {
+            color: var(--accent);
+        }
+
+        .companies-list-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+        @media (max-width: 992px) {
+            .companies-list-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 24px;
+            }
+        }
+        @media (max-width: 650px) {
+            .companies-list-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .company-full-card {
+            background: #fff;
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 36px 28px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            text-decoration: none;
+            color: inherit;
+            position: relative;
+        }
+        .company-full-card:hover {
+            border-color: var(--accent);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-4px);
+        }
+        .company-badge-logo {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: "Sora", sans-serif;
+            font-weight: 800;
+            font-size: 32px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-sm);
+        }
+        .company-full-name {
+            font-family: "Sora", sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 6px;
+        }
+        .company-industry-tag {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        .company-stat-row {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            width: 100%;
+            margin: 16px 0 24px;
+            padding: 16px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        .company-mini-stat {
+            text-align: center;
+        }
+        .company-stat-num {
+            font-family: "Sora", sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            color: var(--navy);
+        }
+        .company-stat-lbl {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-top: 2px;
+        }
+        .company-short-desc {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 24px;
+            flex-grow: 1;
+        }
+        .btn-view-profile {
+            width: 100%;
+            justify-content: center;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background-color 0.2s;
+        }
+
+        /* ── RANKING TABLE SECTION ── */
+        .ranking-table-card {
+            background: #fff;
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 32px;
+        }
+        .ranking-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+        .ranking-table th {
+            background: var(--surface);
+            padding: 18px 24px;
+            font-family: 'Sora', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--navy);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            border-bottom: 1.5px solid var(--border);
+        }
+        .ranking-table td {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+            font-size: 14.5px;
+            color: var(--text-secondary);
+            vertical-align: middle;
+        }
+        .ranking-table tr:last-child td {
+            border-bottom: none;
+        }
+        .ranking-table tr:hover {
+            background: #fdfdfd;
+        }
+        
+        .rank-num {
+            font-family: 'Sora', sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            color: var(--text-muted);
+        }
+        .rank-num.top-rank {
+            color: var(--accent-dim);
+        }
+
+        .table-company-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .table-company-logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Sora', sans-serif;
+            font-weight: 700;
+            font-size: 15px;
+            border: 1px solid var(--border);
+            flex-shrink: 0;
+        }
+        .table-company-text {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .table-company-name {
+            font-family: 'Sora', sans-serif;
+            font-weight: 600;
+            color: var(--navy);
+            font-size: 15px;
+        }
+        .table-company-industry {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .rating-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: #fff9eb;
+            color: var(--gold);
+            padding: 4px 10px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 700;
+            border: 1px solid #ffeeba;
+        }
+
+        .jobs-badge {
+            background: var(--accent-glow);
+            color: var(--accent-dim);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 50px;
+            display: inline-block;
+        }
+
+        /* ── PAGINATION SYSTEM ── */
+        .table-pagination {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 16px;
+        }
+        .page-link-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1.5px solid var(--border);
+            background: #fff;
+            color: var(--text-secondary);
+            font-family: 'Sora', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .page-link-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        .page-link-btn.active {
+            background: var(--navy);
+            border-color: var(--navy);
+            color: #fff;
+        }
+        .page-link-btn.arrow {
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-inner">
+            <a href="index.html" class="logo">Talent<span class="logo-dot">Hub</span></a>
+            <div class="nav-search">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.35-4.35" />
+                </svg>
+                <input placeholder="Search jobs, companies...">
+            </div>
+            <div class="nav-links">
+                <a href="index.html#home">Home</a>
+                <a href="index.html#jobs">Jobs</a>
+                <a href="companies.html" style="color: var(--accent); font-weight: 600;">Companies</a>
+                <a href="#footer-contact">Contact</a>
+                <a href="index.html#modal-login" class="btn btn-outline">Sign In</a>
+                <a href="index.html#modal-signup" class="btn btn-accent">Get Started</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENT -->
+    <div class="companies-container">
+        
+        <!-- HEADER -->
+        <div class="page-header">
+            <h1>Top <span>Companies</span> in Vietnam</h1>
+            <p>Khám phá văn hóa nội bộ, xem đánh giá chuyên sâu và nắm bắt ngay cơ hội nghề nghiệp tại những doanh nghiệp hàng đầu.</p>
+        </div>
+
+        <!-- SUB SECTION 1: DETAILED PROFILES -->
+        <div class="sub-section-title">
+            ⭐ Doanh nghiệp nổi bật <span>(Detailed Profiles)</span>
+        </div>
+
+        <div class="companies-list-grid">
+            <!-- SHOPEE -->
+            <a href="shopee.html" class="company-full-card">
+                <div class="company-badge-logo" style="background:#E3F2FD; color:#1565C0;">S</div>
+                <div class="company-full-name">Shopee</div>
+                <div class="company-industry-tag">E-Commerce &amp; Technology</div>
+                <div class="company-stat-row">
+                    <div class="company-mini-stat">
+                        <div class="company-stat-num">4.2 ⭐</div>
+                        <div class="company-stat-lbl">Rating</div>
+                    </div>
+                    <div class="company-mini-stat">
+                        <div class="company-stat-num">1,284</div>
+                        <div class="company-stat-lbl">Reviews</div>
+                    </div>
+                    <div class="company-mini-stat">
+                        <div class="company-stat-num">124</div>
+                        <div class="company-stat-lbl">Jobs</div>
+                    </div>
+                </div>
+                <p class="company-short-desc">Môi trường thương mại điện tử hàng đầu Đông Nam Á cực kỳ năng động, quy mô quốc tế và thúc đẩy sự bứt phá tối đa của các kỹ sư trẻ.</p>
+                <span class="btn btn-primary btn-view-profile">View Profile &amp; Reviews</span>
+            </a>
+
+            <!-- VNG -->
+            <a href="vng.html" class="company-full-card">
+                <div class="company-badge-logo" style="background:#F3E5F5; color:#6A1B9A;">V</div>
+                <div class="company-full-name">VNG Corporation</div>
+                <div class="company-industry-tag">Gaming &amp; Internet Services</div>
+                <div class="company-stat-row">
+                    <div class="company-mini-stat">
+                        <div class="company-stat-num">4.3 ⭐</div>
+                        <div class="company-stat-lbl">Rating</div>
+                    </div>
+                    <div class="company-mini-stat">
+                        <div class="company-stat-num">612</div>
+                        <div class="company-stat-lbl">Reviews</div>
+                    </div>
+                    <div class="company-mini-stat">
+                        <div class="company-stat-num">89</div>
+                        <div class="company-stat-lbl">Jobs</div>
+                    </div>
+                </div>
+                <p class="company-short-desc">Công ty kỳ lân công nghệ tiên phong của Việt Nam, sở hữu hệ sinh thái Zalo vượt trội và môi trường Campus sáng tạo hàng đầu Châu Á.</p>
+                <span class="btn btn-primary btn-view-profile">View Profile &amp; Reviews</span>
+            </a>
+
+            <!-- MOMO -->
+            <a href="momo.html" class="company-full-card">
+                <div class="company-badge-logo" style="background:#FFF3E0; color:#E65100;">M</div>
+                <div class="company-full-name">MoMo</div>
+                <div class="company-industry-tag">Fintech &amp; Payments</div>
+                <div class="company-stat-row">
+                    <div class="company-mini-stat">
+                        <div class="company-stat-num">4.1 ⭐</div>
+                        <div class="company-stat-lbl">Rating</div>
+                    </div>
+                    <div class="company-mini-stat">
+                        <div class="company-stat-num">428</div>
+                        <div class="company-stat-lbl">Reviews</div>
+                    </div>
+                    <div class="company-mini-stat">
+                        <div class="company-stat-num">67</div>
+                        <div class="company-stat-lbl">Jobs</div>
+                    </div>
+                </div>
+                <p class="company-short-desc">Siêu ứng dụng tài chính thúc đẩy tương lai không tiền mặt tại Việt Nam. Không gian làm việc nhanh chóng, sáng tạo không giới hạn.</p>
+                <span class="btn btn-primary btn-view-profile">View Profile &amp; Reviews</span>
+            </a>
+        </div>
+
+
+        <!-- SUB SECTION 2: OTHER TOP COMPANIES (MOCK LIST) -->
+        <div class="sub-section-title">
+            🏆 Bảng xếp hạng doanh nghiệp khác <span>(Hiring Directory &amp; Rankings)</span>
+        </div>
+
+        <div class="ranking-table-card">
+            <table class="ranking-table">
+                <thead>
+                    <tr>
+                        <th style="width: 80px; text-align: center;">Hạng</th>
+                        <th>Doanh Nghiệp</th>
+                        <th>Đánh Giá</th>
+                        <th>Quy Mô</th>
+                        <th>Địa Điểm</th>
+                        <th>Cơ Hội</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- FPT Software -->
+                    <tr>
+                        <td style="text-align: center;" class="rank-num top-rank">#4</td>
+                        <td>
+                            <div class="table-company-info">
+                                <div class="table-company-logo" style="background: #FFF5F2; color: #FF6600;">F</div>
+                                <div class="table-company-text">
+                                    <span class="table-company-name">FPT Software</span>
+                                    <span class="table-company-industry">IT Outsourcing &amp; Services</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="rating-pill">4.0 ★</span>
+                        </td>
+                        <td>10,000+ nhân viên</td>
+                        <td>Hà Nội &amp; Đà Nẵng &amp; HCM</td>
+                        <td><span class="jobs-badge">240 Openings</span></td>
+                    </tr>
+
+                    <!-- Grab -->
+                    <tr>
+                        <td style="text-align: center;" class="rank-num top-rank">#5</td>
+                        <td>
+                            <div class="table-company-info">
+                                <div class="table-company-logo" style="background: #E8F5E9; color: #1B5E20;">G</div>
+                                <div class="table-company-text">
+                                    <span class="table-company-name">Grab Vietnam</span>
+                                    <span class="table-company-industry">Super App &amp; Ride Hailing</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="rating-pill">4.3 ★</span>
+                        </td>
+                        <td>1,000 - 2,000 nhân viên</td>
+                        <td>TP. Hồ Chí Minh</td>
+                        <td><span class="jobs-badge">38 Openings</span></td>
+                    </tr>
+
+                    <!-- Viettel -->
+                    <tr>
+                        <td style="text-align: center;" class="rank-num">#6</td>
+                        <td>
+                            <div class="table-company-info">
+                                <div class="table-company-logo" style="background: #FFEBEE; color: #C62828;">V</div>
+                                <div class="table-company-text">
+                                    <span class="table-company-name">Viettel Group</span>
+                                    <span class="table-company-industry">Telecommunication &amp; IT</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="rating-pill">4.1 ★</span>
+                        </td>
+                        <td>10,000+ nhân viên</td>
+                        <td>Hà Nội &amp; Toàn Quốc</td>
+                        <td><span class="jobs-badge">112 Openings</span></td>
+                    </tr>
+
+                    <!-- Tiki -->
+                    <tr>
+                        <td style="text-align: center;" class="rank-num">#7</td>
+                        <td>
+                            <div class="table-company-info">
+                                <div class="table-company-logo" style="background: #E0F7FA; color: #00838F;">T</div>
+                                <div class="table-company-text">
+                                    <span class="table-company-name">Tiki</span>
+                                    <span class="table-company-industry">E-Commerce &amp; Logistics</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="rating-pill">3.7 ★</span>
+                        </td>
+                        <td>2,000 - 5,000 nhân viên</td>
+                        <td>TP. Hồ Chí Minh</td>
+                        <td><span class="jobs-badge">42 Openings</span></td>
+                    </tr>
+
+                    <!-- Lazada -->
+                    <tr>
+                        <td style="text-align: center;" class="rank-num">#8</td>
+                        <td>
+                            <div class="table-company-info">
+                                <div class="table-company-logo" style="background: #EDE7F6; color: #4527A0;">L</div>
+                                <div class="table-company-text">
+                                    <span class="table-company-name">Lazada Vietnam</span>
+                                    <span class="table-company-industry">E-Commerce &amp; Retail</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="rating-pill">3.9 ★</span>
+                        </td>
+                        <td>2,000 - 3,000 nhân viên</td>
+                        <td>TP. Hồ Chí Minh</td>
+                        <td><span class="jobs-badge">54 Openings</span></td>
+                    </tr>
+
+                    <!-- OneMount -->
+                    <tr>
+                        <td style="text-align: center;" class="rank-num">#9</td>
+                        <td>
+                            <div class="table-company-info">
+                                <div class="table-company-logo" style="background: #FFF8E1; color: #F57F17;">O</div>
+                                <div class="table-company-text">
+                                    <span class="table-company-name">OneMount Group</span>
+                                    <span class="table-company-industry">Technology &amp; Real Estate Ecosystem</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="rating-pill">4.1 ★</span>
+                        </td>
+                        <td>1,000 - 2,000 nhân viên</td>
+                        <td>Hà Nội</td>
+                        <td><span class="jobs-badge">26 Openings</span></td>
+                    </tr>
+
+                    <!-- McKinsey -->
+                    <tr>
+                        <td style="text-align: center;" class="rank-num">#10</td>
+                        <td>
+                            <div class="table-company-info">
+                                <div class="table-company-logo" style="background: #ECEFF1; color: #37474F;">M</div>
+                                <div class="table-company-text">
+                                    <span class="table-company-name">McKinsey &amp; Company</span>
+                                    <span class="table-company-industry">Management Consulting</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="rating-pill">4.5 ★</span>
+                        </td>
+                        <td>100 - 500 nhân viên</td>
+                        <td>Hà Nội &amp; HCM</td>
+                        <td><span class="jobs-badge">15 Openings</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- TABLE PAGINATION -->
+        <div class="table-pagination">
+            <a href="#" class="page-link-btn arrow">‹</a>
+            <a href="#" class="page-link-btn active">1</a>
+            <a href="#" class="page-link-btn">2</a>
+            <a href="#" class="page-link-btn">3</a>
+            <span style="color: var(--text-muted); font-size: 14px;">…</span>
+            <a href="#" class="page-link-btn">14</a>
+            <a href="#" class="page-link-btn arrow">›</a>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer id="footer-contact">
+        <div class="footer-inner">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="#" class="logo">Talent<span class="logo-dot">Hub</span></a>
+                    <p>Vietnam's premier tech job platform. Connecting the best talent with the best companies since 2020.</p>
+                    <p style="margin-top: 15px; font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.8;">
+                        Liên hệ hỗ trợ ứng viên:<br>
+                        📍 Địa chỉ: Toà nhà Viettel, Quận 10, TP. Hồ Chí Minh<br>
+                        📞 Hotline: 1900 2345<br>
+                        ✉️ Email: contact@talenthub.vn
+                    </p>
+                </div>
+                <div class="footer-col">
+                    <h4>For Candidates</h4>
+                    <a href="index.html#jobs">Browse Jobs</a><a href="#">Salary Insights</a><a href="#">Career Advice</a><a
+                        href="#">CV Builder</a><a href="#">Learning Hub</a>
+                </div>
+                <div class="footer-col">
+                    <h4>For Employers</h4>
+                    <a href="index.html#modal-employer">Post a Job</a><a href="#">Search Candidates</a><a href="#">Employer Branding</a><a
+                        href="#">Pricing Plans</a><a href="#">Hire Remote</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <a href="#">About Us</a><a href="#">Careers</a><a href="#">Blog</a><a href="#">Press</a><a
+                        href="#footer-contact">Contact</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2025 TalentHub. All rights reserved.</span>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

@@ -16,7 +16,7 @@
     <!-- NAV -->
     <nav>
         <div class="nav-inner">
-            <a href="#" class="logo">Talent<span class="logo-dot">Hub</span></a>
+            <a href="index.html" class="logo">Talent<span class="logo-dot">Hub</span></a>
             <div class="nav-search">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="11" cy="11" r="8" />
@@ -25,9 +25,10 @@
                 <input placeholder="Search jobs, companies...">
             </div>
             <div class="nav-links">
-                <a href="#jobs">Find Jobs</a>
-                <a href="#companies">Companies</a>
-                <a href="preview.html">Reviews</a>
+                <a href="index.html#home">Home</a>
+                <a href="index.html#jobs">Jobs</a>
+                <a href="companies.html">Companies</a>
+                <a href="contact.html">Contact</a>
                 <a href="#modal-login" class="btn btn-outline">Sign In</a>
                 <a href="#modal-signup" class="btn btn-accent">Get Started</a>
             </div>
@@ -133,7 +134,7 @@
         <div class="section-inner">
             <div class="section-head">
                 <h2 class="section-title">Browse by <span>Category</span></h2>
-                <a href="#" class="section-link">All categories →</a>
+                <a href="companies.html" class="section-link">All categories →</a>
             </div>
             <div class="cat-grid">
                 <a href="#jobs" class="cat-card">
@@ -393,36 +394,25 @@
         <div class="section-inner">
             <div class="section-head">
                 <h2 class="section-title">Top <span>Companies</span> Hiring</h2>
-                <a href="#" class="section-link">View all →</a>
+                <a href="companies.html" class="section-link">View all →</a>
             </div>
             <div class="company-grid">
-                <a href="../reviews/index.html" class="company-card">
+                <a href="shopee.html" class="company-card">
                     <div class="logo-big" style="background:#E3F2FD;color:#1565C0;">S</div>
                     <div class="company-name">Shopee</div>
                     <div class="company-industry">E-commerce · Tech</div><span class="company-openings">142
                         openings</span>
                 </a>
-                <a href="#" class="company-card">
+                <a href="vng.html" class="company-card">
                     <div class="logo-big" style="background:#F3E5F5;color:#6A1B9A;">V</div>
                     <div class="company-name">VNG Corp</div>
                     <div class="company-industry">Internet · Gaming</div><span class="company-openings">89
                         openings</span>
                 </a>
-                <a href="#" class="company-card">
+                <a href="momo.html" class="company-card">
                     <div class="logo-big" style="background:#FFF3E0;color:#E65100;">M</div>
                     <div class="company-name">MoMo</div>
                     <div class="company-industry">Fintech · Payments</div><span class="company-openings">67
-                        openings</span>
-                </a>
-                <a href="#" class="company-card">
-                    <div class="logo-big" style="background:#E8F5E9;color:#1B5E20;">T</div>
-                    <div class="company-name">Tiki</div>
-                    <div class="company-industry">E-commerce</div><span class="company-openings">54 openings</span>
-                </a>
-                <a href="#" class="company-card">
-                    <div class="logo-big" style="background:#FCE4EC;color:#880E4F;">G</div>
-                    <div class="company-name">Grab</div>
-                    <div class="company-industry">Super App · Tech</div><span class="company-openings">118
                         openings</span>
                 </a>
             </div>
@@ -494,28 +484,34 @@
     </section>
 
     <!-- FOOTER -->
-    <footer>
+    <footer id="footer-contact">
         <div class="footer-inner">
             <div class="footer-top">
                 <div class="footer-brand">
                     <a href="#" class="logo">Talent<span class="logo-dot">Hub</span></a>
                     <p>Vietnam's premier tech job platform. Connecting the best talent with the best companies since
                         2020.</p>
+                    <p style="margin-top: 15px; font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.8;">
+                        Liên hệ hỗ trợ ứng viên:<br>
+                        📍 Địa chỉ: Toà nhà Viettel, Quận 10, TP. Hồ Chí Minh<br>
+                        📞 Hotline: 1900 2345<br>
+                        ✉️ Email: contact@talenthub.vn
+                    </p>
                 </div>
                 <div class="footer-col">
                     <h4>For Candidates</h4>
-                    <a href="#">Browse Jobs</a><a href="#">Salary Insights</a><a href="#">Career Advice</a><a
+                    <a href="#jobs">Browse Jobs</a><a href="#">Salary Insights</a><a href="#">Career Advice</a><a
                         href="#">CV Builder</a><a href="#">Learning Hub</a>
                 </div>
                 <div class="footer-col">
                     <h4>For Employers</h4>
-                    <a href="#">Post a Job</a><a href="#">Search Candidates</a><a href="#">Employer Branding</a><a
+                    <a href="#modal-employer">Post a Job</a><a href="#">Search Candidates</a><a href="#">Employer Branding</a><a
                         href="#">Pricing Plans</a><a href="#">Hire Remote</a>
                 </div>
                 <div class="footer-col">
                     <h4>Company</h4>
                     <a href="#">About Us</a><a href="#">Careers</a><a href="#">Blog</a><a href="#">Press</a><a
-                        href="#">Contact</a>
+                        href="#footer-contact">Contact</a>
                 </div>
             </div>
             <div class="footer-bottom">

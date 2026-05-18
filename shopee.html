@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopee Profile &amp; Reviews — TalentHub</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/preview.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="nav-inner">
+            <a href="index.html" class="logo">Talent<span class="logo-dot">Hub</span></a>
+            <div class="nav-search">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.35-4.35" />
+                </svg>
+                <input type="text" placeholder="Search companies, roles…">
+            </div>
+            <div class="nav-links">
+                <a href="index.html#home">Home</a>
+                <a href="index.html#jobs">Jobs</a>
+                <a href="companies.html" class="active">Companies</a>
+                <a href="#footer-contact">Contact</a>
+                <a href="index.html#modal-login" class="btn btn-outline btn-sm">Sign In</a>
+                <a href="#modal-write" class="btn btn-accent btn-sm">Write a Review</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+        <div class="hero-grid"></div>
+        <div class="page-hero-inner">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <span>›</span><a href="companies.html">Companies</a>
+                <span>›</span><span style="color:rgba(255,255,255,0.8);">Shopee</span>
+            </div>
+            <div class="company-profile-row">
+                <div class="company-logo-lg" style="background:#E3F2FD; color:#1565C0;">S</div>
+                <div class="company-info-main">
+                    <div class="company-name-row">
+                        <h1>Shopee Vietnam</h1>
+                        <span class="verified-badge">
+                            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            Verified
+                        </span>
+                    </div>
+                    <div class="company-meta-tags">
+                        <span class="meta-tag">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+                                <circle cx="12" cy="10" r="3" />
+                            </svg>
+                            Saigon Centre 2, Quận 1, TP. HCM
+                        </span>
+                        <span class="meta-tag">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <rect x="2" y="7" width="20" height="14" rx="2" />
+                                <path d="M16 7V5a2 2 0 00-4 0v2M8 7V5a2 2 0 00-4 0v2" />
+                            </svg>
+                            E-Commerce · Technology
+                        </span>
+                        <span class="meta-tag">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+                                <circle cx="9" cy="7" r="4" />
+                            </svg>
+                            5,001–10,000 employees
+                        </span>
+                        <span class="meta-tag">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                            </svg>
+                            Founded 2015
+                        </span>
+                    </div>
+                    <div class="hero-rating-summary">
+                        <div>
+                            <div class="rating-big">4.2</div>
+                            <div class="rating-stars-big">
+                                <span class="star-icon filled">★</span><span class="star-icon filled">★</span><span
+                                    class="star-icon filled">★</span><span class="star-icon filled">★</span><span
+                                    class="star-icon half">★</span>
+                            </div>
+                            <div class="rating-meta-text">Based on 1,284 reviews</div>
+                        </div>
+                        <div style="display:flex;flex-direction:column;gap:6px;">
+                            <div style="font-size:13px;color:rgba(255,255,255,0.7);"><span
+                                    style="color:var(--green);font-weight:700;">82%</span> recommend to a friend</div>
+                            <div style="font-size:13px;color:rgba(255,255,255,0.7);"><span
+                                    style="color:var(--accent);font-weight:700;">74%</span> positive CEO approval</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-cta-row">
+                    <a href="#modal-write" class="btn btn-accent">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <path d="M12 20h9" />
+                            <path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z" />
+                        </svg>
+                        Write a Review
+                    </a>
+                    <a href="index.html#jobs" class="btn btn-outline" style="color:#fff; border-color:rgba(255,255,255,0.3);">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="7" width="20" height="14" rx="2" />
+                            <path d="M16 7V5a2 2 0 00-4 0v2" />
+                        </svg>
+                        View Jobs (124)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN LAYOUT -->
+    <div class="main-layout">
+        
+        <!-- MAIN CONTENT COLUMN -->
+        <div class="reviews-col">
+
+            <!-- ── ABOUT COMPANY SECTION ── -->
+            <div class="review-card" style="padding: 32px; border-top: 4px solid var(--accent); margin-bottom: 32px;">
+                <h2 style="font-family: 'Sora', sans-serif; font-size: 24px; color: var(--navy); margin-bottom: 16px;">Về Shopee Vietnam</h2>
+                <p style="font-size: 14.5px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 24px;">
+                    Trực thuộc tập đoàn Sea Group (công ty mẹ của Garena và SeaMoney), <strong>Shopee</strong> hiện là nền tảng thương mại điện tử hàng đầu tại Đông Nam Á và Đài Loan. Ra mắt tại Việt Nam vào năm 2016, Shopee mang đến cho người dùng trải nghiệm mua sắm trực tuyến dễ dàng, an toàn và nhanh chóng thông qua sự hỗ trợ mạnh mẽ về thanh toán và vận hành (logistics). Shopee tin vào sức mạnh của công nghệ và mong muốn cải thiện cuộc sống thông qua việc kết nối người mua và người bán trong cùng một cộng đồng.
+                </p>
+
+                <h3 style="font-family: 'Sora', sans-serif; font-size: 16px; color: var(--navy); margin-bottom: 12px; border-left: 3px solid var(--accent); padding-left: 10px;">Dấu ấn & Lịch sử</h3>
+                <ul style="font-size: 14px; color: var(--text-secondary); line-height: 1.8; margin-bottom: 28px; padding-left: 20px;">
+                    <li><strong>2015:</strong> Sea Group chính thức ra mắt Shopee tại Singapore, Malaysia, Thái Lan, Đài Loan, Indonesia và Philippines.</li>
+                    <li><strong>2016:</strong> Chính thức tiến vào thị trường Việt Nam với mô hình C2C (Customer-to-Customer).</li>
+                    <li><strong>2017:</strong> Mở rộng mô hình B2C (Business-to-Customer) với sự ra đời của Shopee Mall.</li>
+                    <li><strong>Hiện tại:</strong> Shopee liên tục giữ vị trí nền tảng E-commerce có lượng truy cập và giao dịch số 1 tại Việt Nam, sở hữu hệ sinh thái khép kín từ mua sắm, thanh toán đến giao nhận.</li>
+                </ul>
+
+                <h3 style="font-family: 'Sora', sans-serif; font-size: 16px; color: var(--navy); margin-bottom: 16px; border-left: 3px solid var(--accent); padding-left: 10px;">Hệ sinh thái Shopee</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 28px;">
+                    <div style="background: var(--surface); padding: 18px; border-radius: var(--radius); border: 1px solid var(--border);">
+                        <div style="font-weight: 700; color: var(--navy); margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">🛒 Shopee E-commerce</div>
+                        <div style="font-size: 13px; color: var(--text-secondary); line-height: 1.6;">Nền tảng cốt lõi bao gồm Shopee Mall, Shopee Premium, Shopee Live và Shopee Video, mang lại trải nghiệm Shoppertainment đỉnh cao.</div>
+                    </div>
+                    <div style="background: var(--surface); padding: 18px; border-radius: var(--radius); border: 1px solid var(--border);">
+                        <div style="font-weight: 700; color: var(--navy); margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">💳 ShopeePay</div>
+                        <div style="font-size: 13px; color: var(--text-secondary); line-height: 1.6;">Ví điện tử thanh toán (trước đây là AirPay), cung cấp giải pháp thanh toán liền mạch, nạp thẻ, và thanh toán hóa đơn.</div>
+                    </div>
+                    <div style="background: var(--surface); padding: 18px; border-radius: var(--radius); border: 1px solid var(--border);">
+                        <div style="font-weight: 700; color: var(--navy); margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">🍔 ShopeeFood</div>
+                        <div style="font-size: 13px; color: var(--text-secondary); line-height: 1.6;">Dịch vụ giao đồ ăn trực tuyến (trước đây là Now), kết nối hàng triệu khách hàng với nhà hàng, quán ăn địa phương.</div>
+                    </div>
+                    <div style="background: var(--surface); padding: 18px; border-radius: var(--radius); border: 1px solid var(--border);">
+                        <div style="font-weight: 700; color: var(--navy); margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">🚚 SPX Express</div>
+                        <div style="font-size: 13px; color: var(--text-secondary); line-height: 1.6;">Hệ thống kho vận và giao nhận tự hành, đảm bảo đơn hàng được luân chuyển nhanh chóng từ kho đến tay khách hàng.</div>
+                    </div>
+                </div>
+
+                <h3 style="font-family: 'Sora', sans-serif; font-size: 16px; color: var(--navy); margin-bottom: 12px; border-left: 3px solid var(--accent); padding-left: 10px;">Văn hóa & Công nghệ</h3>
+                <p style="font-size: 14px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 0;">
+                    Văn hóa làm việc tại Shopee được gói gọn trong tinh thần <strong>"We Serve, We Adapt, We Run, We Commit, We Stay Humble"</strong>. Hệ thống kỹ thuật của Shopee vận hành với kiến trúc Microservices tinh vi, chủ yếu bằng ngôn ngữ <strong>Go (Golang), Python và React</strong>, xử lý hàng triệu Traffic mỗi phút (đặc biệt trong các ngày siêu sale 11.11, 12.12). Đội ngũ Engineering tại đây là những người giải quyết bài toán tải lớn (High Scalability), trong khi khối Product & Data làm việc chặt chẽ bằng tư duy Data-driven mạnh mẽ.
+                </p>
+            </div>
+
+            <h2 style="font-family: 'Sora', sans-serif; font-size: 20px; color: var(--navy); margin-bottom: 16px;">Đánh giá từ nhân viên (1,284)</h2>
+
+            <!-- Filter / Sort Bar -->
+            <div class="filter-sort-bar">
+                <span>Filter:</span>
+                <input class="filter-radio" type="radio" name="rf" id="rf-all" checked>
+                <label class="filter-chip" for="rf-all">All Reviews</label>
+                <input class="filter-radio" type="radio" name="rf" id="rf-5">
+                <label class="filter-chip" for="rf-5">⭐ 5</label>
+                <input class="filter-radio" type="radio" name="rf" id="rf-4">
+                <label class="filter-chip" for="rf-4">⭐ 4</label>
+                <input class="filter-radio" type="radio" name="rf" id="rf-3">
+                <label class="filter-chip" for="rf-3">⭐ 3</label>
+                <input class="filter-radio" type="radio" name="rf" id="rf-12">
+                <label class="filter-chip" for="rf-12">⭐ 1–2</label>
+                <select class="sort-select">
+                    <option>Most Recent</option>
+                    <option>Most Helpful</option>
+                    <option>Highest Rated</option>
+                    <option>Lowest Rated</option>
+                </select>
+            </div>
+
+            <!-- REVIEW 1 — Backend / Engineering -->
+            <div class="review-card">
+                <div class="featured-badge">⭐ Featured</div>
+                <div class="review-header">
+                    <div class="reviewer-avatar" style="background:linear-gradient(135deg,#667eea,#764ba2);">M</div>
+                    <div class="reviewer-info">
+                        <div class="review-stars"><span class="s f">★</span><span class="s f">★</span><span class="s f">★</span><span class="s f">★</span><span class="s f">★</span></div>
+                        <div class="reviewer-name">Minh Trần</div>
+                        <div class="reviewer-role">Senior Backend Engineer (Go) <span class="sep">·</span> HCM City <span class="sep">·</span> Current Employee · 3 years</div>
+                    </div>
+                    <div class="review-score-badge">5.0</div>
+                </div>
+                <div class="review-title">"Nơi tốt nhất Việt Nam để giải quyết các bài toán hệ thống cực lớn"</div>
+                <div class="review-body">Nếu bạn muốn làm việc với kiến trúc Microservices và xử lý tải hàng chục triệu request/phút thì Shopee là nơi dành cho bạn. Technical stack chủ yếu là Golang, gRPC và Kafka. Đội ngũ đồng nghiệp ở đây rất giỏi, đa số đến từ các công ty công nghệ lớn hoặc sinh viên top đầu. Quy trình review code rất chặt chẽ. Cảm giác code của mình được chạy trên một hệ thống khổng lồ phục vụ toàn Đông Nam Á rất tuyệt vời.</div>
+                <div class="pros-cons">
+                    <div class="pros-box">
+                        <strong><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Pros</strong>
+                        <p>Hệ thống High-scalability, package lương thưởng và cổ phiếu (RSU) cực kỳ cạnh tranh, văn phòng đẹp và máy móc hiện đại.</p>
+                    </div>
+                    <div class="cons-box">
+                        <strong><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Cons</strong>
+                        <p>Thời điểm siêu sale (Double Day như 11.11) phải trực chiến (standby) rất gắt gao. Work-life balance có thể bị ảnh hưởng.</p>
+                    </div>
+                </div>
+                <div class="review-tags"><span class="review-tag">Golang</span><span class="review-tag">High Scale</span><span class="review-tag">Great Benefits</span></div>
+                <div class="review-footer">
+                    <div class="review-date">📅 April 12, 2026</div>
+                    <div class="review-helpful">
+                        <span class="helpful-label">Helpful?</span>
+                        <input class="helpful-check" type="checkbox" id="h1u"><label class="helpful-btn" for="h1u">👍 47</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- REVIEW 2 — Product Manager -->
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="reviewer-avatar" style="background:linear-gradient(135deg,#f093fb,#f5576c);">L</div>
+                    <div class="reviewer-info">
+                        <div class="review-stars"><span class="s f">★</span><span class="s f">★</span><span class="s f">★</span><span class="s f">★</span><span class="s e">★</span></div>
+                        <div class="reviewer-name">Linh Phạm</div>
+                        <div class="reviewer-role">Product Manager <span class="sep">·</span> HCM City <span class="sep">·</span> Current Employee · 2 years</div>
+                    </div>
+                    <div class="review-score-badge">4.0</div>
+                </div>
+                <div class="review-title">"Môi trường Data-driven tuyệt đối, nhịp độ cực kỳ nhanh (Fast-paced)"</div>
+                <div class="review-body">Ở Shopee, tốc độ thực thi (execution) là tất cả. Mọi quyết định phát triển tính năng đều phải dựa trên dữ liệu, không có chỗ cho cảm tính. Môi trường đa quốc gia nên bạn sẽ làm việc thường xuyên với team Product ở Singapore và team Dev ở Thâm Quyến (Trung Quốc). Kỹ năng tiếng Anh và khả năng chịu áp lực là bắt buộc.</div>
+                <div class="pros-cons">
+                    <div class="pros-box">
+                        <strong><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Pros</strong>
+                        <p>Quy trình ra quyết định minh bạch dựa trên số liệu, cơ hội làm việc xuyên biên giới (cross-border), lộ trình thăng tiến rõ ràng.</p>
+                    </div>
+                    <div class="cons-box">
+                        <strong><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Cons</strong>
+                        <p>Tốc độ quá nhanh đôi khi khiến tài liệu (documentation) không theo kịp. Thường xuyên có các cuộc họp với Regional team khá trễ.</p>
+                    </div>
+                </div>
+                <div class="review-tags"><span class="review-tag">Data-Driven</span><span class="review-tag">Fast-paced</span><span class="review-tag">Regional Exposure</span></div>
+                <div class="review-footer">
+                    <div class="review-date">📅 March 28, 2026</div>
+                    <div class="review-helpful">
+                        <span class="helpful-label">Helpful?</span>
+                        <input class="helpful-check" type="checkbox" id="h2u"><label class="helpful-btn" for="h2u">👍 31</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- REVIEW 3 — UI/UX Designer -->
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="reviewer-avatar" style="background:linear-gradient(135deg,#00b09b,#96c93d);">K</div>
+                    <div class="reviewer-info">
+                        <div class="review-stars"><span class="s f">★</span><span class="s f">★</span><span class="s f">★</span><span class="s f">★</span><span class="s f">★</span></div>
+                        <div class="reviewer-name">Khoa Nguyễn</div>
+                        <div class="reviewer-role">Senior UI/UX Designer <span class="sep">·</span> HCM City <span class="sep">·</span> Current Employee · 4 years</div>
+                    </div>
+                    <div class="review-score-badge">5.0</div>
+                </div>
+                <div class="review-title">"Design System chuyên nghiệp, thiết kế cho nhiều thị trường khác nhau"</div>
+                <div class="review-body">Trải nghiệm thiết kế ở Shopee mang tính địa phương hóa (localization) cao. Bạn phải giải quyết bài toán giao diện sao cho phù hợp với văn hóa của Việt Nam nhưng vẫn giữ được chuẩn Design System của tập đoàn. Nguồn lực cho việc User Research rất mạnh, hỗ trợ rất nhiều cho quyết định thiết kế.</div>
+                <div class="pros-cons">
+                    <div class="pros-box">
+                        <strong><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Pros</strong>
+                        <p>Thiết kế được trân trọng, ngân sách cho Research lớn, phúc lợi bảo hiểm và sức khỏe xuất sắc.</p>
+                    </div>
+                    <div class="cons-box">
+                        <strong><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Cons</strong>
+                        <p>Việc thay đổi UI lõi mất nhiều thời gian do phải qua nhiều vòng phê duyệt từ Regional.</p>
+                    </div>
+                </div>
+                <div class="review-tags"><span class="review-tag">Design System</span><span class="review-tag">Localization</span><span class="review-tag">UX Research</span></div>
+                <div class="review-footer">
+                    <div class="review-date">📅 February 10, 2026</div>
+                    <div class="review-helpful">
+                        <span class="helpful-label">Helpful?</span>
+                        <input class="helpful-check" type="checkbox" id="h3u"><label class="helpful-btn" for="h3u">👍 22</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- REVIEW 4 — Data Analyst -->
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="reviewer-avatar" style="background:linear-gradient(135deg,#4facfe,#00f2fe);">A</div>
+                    <div class="reviewer-info">
+                        <div class="review-stars"><span class="s f">★</span><span class="s f">★</span><span class="s f">★</span><span class="s f">★</span><span class="s e">★</span></div>
+                        <div class="reviewer-name">An Vũ</div>
+                        <div class="reviewer-role">Data Analyst <span class="sep">·</span> HCM City <span class="sep">·</span> Former Employee · 1.5 years</div>
+                    </div>
+                    <div class="review-score-badge">4.0</div>
+                </div>
+                <div class="review-title">"Khối lượng Data khổng lồ, SQL là kỹ năng sống còn"</div>
+                <div class="review-body">Ở vị trí DA, bạn sẽ bơi trong một trong những kho dữ liệu (Data Warehouse) lớn nhất Châu Á. Nếu bạn đam mê viết các câu query SQL siêu phức tạp và dựng dashboard bằng Python/Presto thì đây là mỏ vàng kinh nghiệm. Tuy nhiên yêu cầu về báo cáo hàng ngày (daily reporting) rất áp lực, đặc biệt là giai đoạn Flash Sale.</div>
+                <div class="pros-cons">
+                    <div class="pros-box">
+                        <strong><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Pros</strong>
+                        <p>Học hỏi về Data Modeling và xử lý Big Data. Lương nhỉnh hơn mặt bằng chung cho DA.</p>
+                    </div>
+                    <div class="cons-box">
+                        <strong><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Cons</strong>
+                        <p>Tính chất công việc lặp lại khá nhiều với việc cung cấp báo cáo theo yêu cầu của team Business.</p>
+                    </div>
+                </div>
+                <div class="review-tags"><span class="review-tag">Big Data</span><span class="review-tag">SQL</span><span class="review-tag">High Pressure</span></div>
+                <div class="review-footer">
+                    <div class="review-date">📅 January 15, 2026</div>
+                    <div class="review-helpful">
+                        <span class="helpful-label">Helpful?</span>
+                        <input class="helpful-check" type="checkbox" id="h4u"><label class="helpful-btn" for="h4u">👍 58</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- REVIEW 5 — Operations (Constructive) -->
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="reviewer-avatar" style="background:linear-gradient(135deg,#fa709a,#fee140);">T</div>
+                    <div class="reviewer-info">
+                        <div class="review-stars"><span class="s f">★</span><span class="s f">★</span><span class="s f">★</span><span class="s e">★</span><span class="s e">★</span></div>
+                        <div class="reviewer-name">Thảo Bùi</div>
+                        <div class="reviewer-role">Campaign Operations Executive <span class="sep">·</span> HCM City <span class="sep">·</span> Former Employee · 2 years</div>
+                    </div>
+                    <div class="review-score-badge" style="background:var(--gold);">3.0</div>
+                </div>
+                <div class="review-title">"Quy trình chuyên nghiệp nhưng làm Operation vào mùa sale thì thức trắng đêm"</div>
+                <div class="review-body">Shopee rất nổi tiếng với các chiến dịch sale ngày đôi. Đối với khối Vận hành (Operations) và Marketing, áp lực là khủng khiếp. Bạn phải setup voucher, banner, check giá sản phẩm vào lúc 0h sáng. Công ty trả lương OT sòng phẳng và có hỗ trợ ăn uống đầy đủ nhưng sau 2 năm mình quyết định nghỉ vì kiệt sức.</div>
+                <div class="pros-cons">
+                    <div class="pros-box">
+                        <strong><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Pros</strong>
+                        <p>Brand name xịn xò trên CV, phụ cấp OT và ăn uống ban đêm cực tốt, làm việc với các brand lớn.</p>
+                    </div>
+                    <div class="cons-box">
+                        <strong><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Cons</strong>
+                        <p>Burnout là điều khó tránh khỏi. Nhịp độ dồn dập khiến nhiều bạn không trụ được lâu.</p>
+                    </div>
+                </div>
+                <div class="review-tags"><span class="review-tag">Burnout Risk</span><span class="review-tag">Campaigns</span><span class="review-tag">Good Pay</span></div>
+                <div class="review-footer">
+                    <div class="review-date">📅 December 20, 2025</div>
+                    <div class="review-helpful">
+                        <span class="helpful-label">Helpful?</span>
+                        <input class="helpful-check" type="checkbox" id="h5u"><label class="helpful-btn" for="h5u">👍 79</label>
+                    </div>
+                </div>
+                <!-- HR Reply -->
+                <div class="employer-reply">
+                    <div class="reply-header">
+                        <div class="company-logo-lg"
+                            style="width:22px;height:22px;font-size:10px;border-radius:5px;background:var(--navy);color:#fff;box-shadow:none;">
+                            S</div>Shopee HR Team — Official Response
+                    </div>
+                    <div class="reply-body">Chào Thảo, Shopee ghi nhận nỗ lực của bạn trong thời gian công tác. Chúng tôi hiểu tính chất khắc nghiệt của mùa Mega Campaign. Từ đầu năm nay, công ty đã triển khai công cụ tự động hóa nội bộ (Automation Tools) giúp thiết lập Voucher/Banner từ trước, cắt giảm 60% công việc thủ công ban đêm, nhằm mang lại Work-life balance tốt hơn cho đội ngũ Operations.</div>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <a href="#" class="page-btn">‹</a>
+                <a href="#" class="page-btn active">1</a>
+                <a href="#" class="page-btn">2</a>
+                <a href="#" class="page-btn">3</a>
+                <span style="color:var(--text-muted);font-size:14px;display:flex;align-items:center;">…</span>
+                <a href="#" class="page-btn">43</a>
+                <a href="#" class="page-btn">›</a>
+            </div>
+
+        </div><!-- /reviews-col -->
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="write-review-cta">
+                <h3>Share your experience</h3>
+                <p>Help thousands of job seekers make informed decisions with your honest review.</p>
+                <a href="#modal-write" class="btn btn-accent"
+                    style="width:100%;justify-content:center;border-radius:12px;padding:12px;font-size:14px;display:flex;">✍️
+                    Write a Review</a>
+            </div>
+
+            <div class="rating-breakdown">
+                <h3>Rating Breakdown</h3>
+                <div class="bar-row">
+                    <span class="bar-label">Work–Life Balance</span>
+                    <div class="bar-track"><div class="bar-fill" style="width:68%"></div></div>
+                    <span class="bar-val">3.4</span>
+                </div>
+                <div class="bar-row">
+                    <span class="bar-label">Compensation</span>
+                    <div class="bar-track"><div class="bar-fill" style="width:86%"></div></div>
+                    <span class="bar-val">4.3</span>
+                </div>
+                <div class="bar-row">
+                    <span class="bar-label">Culture & Values</span>
+                    <div class="bar-track"><div class="bar-fill" style="width:82%"></div></div>
+                    <span class="bar-val">4.1</span>
+                </div>
+                <div class="bar-row">
+                    <span class="bar-label">Career Growth</span>
+                    <div class="bar-track"><div class="bar-fill" style="width:88%"></div></div>
+                    <span class="bar-val">4.4</span>
+                </div>
+                <div class="bar-row">
+                    <span class="bar-label">Management</span>
+                    <div class="bar-track"><div class="bar-fill" style="width:76%"></div></div>
+                    <span class="bar-val">3.8</span>
+                </div>
+                <div class="sentiment-section">
+                    <div class="sentiment-title">Common Themes</div>
+                    <div class="sentiment-grid">
+                        <span class="sentiment-pill pos">✓ Fast growth</span>
+                        <span class="sentiment-pill pos">✓ Great pay (RSU)</span>
+                        <span class="sentiment-pill pos">✓ Large scale sys</span>
+                        <span class="sentiment-pill pos">✓ Smart team</span>
+                        <span class="sentiment-pill neg">✗ Work-life balance</span>
+                        <span class="sentiment-pill neg">✗ Overtime on sale</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-card">
+                <h3>Company at a Glance</h3>
+                <div class="quick-stat-grid">
+                    <div class="quick-stat">
+                        <div class="quick-stat-num">4.2</div>
+                        <div class="quick-stat-lbl">Overall Rating</div>
+                    </div>
+                    <div class="quick-stat">
+                        <div class="quick-stat-num">1,284</div>
+                        <div class="quick-stat-lbl">Total Reviews</div>
+                    </div>
+                    <div class="quick-stat">
+                        <div class="quick-stat-num">82%</div>
+                        <div class="quick-stat-lbl">Recommend</div>
+                    </div>
+                    <div class="quick-stat">
+                        <div class="quick-stat-num">124</div>
+                        <div class="quick-stat-lbl">Open Roles</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-card">
+                <h3>Similar Companies</h3>
+                <a class="related-company" href="vng.html">
+                    <div class="related-logo" style="background:#F3E5F5;color:#6A1B9A;">V</div>
+                    <div class="related-info">
+                        <div class="related-name">VNG Corporation</div>
+                        <div class="related-rating"><span class="related-star">★</span> 4.3 · 612 reviews</div>
+                    </div><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#CBD5E0" stroke-width="2">
+                        <path d="M9 18l6-6-6-6" />
+                    </svg>
+                </a>
+                <a class="related-company" href="momo.html">
+                    <div class="related-logo" style="background:#FFF3E0;color:#E65100;">M</div>
+                    <div class="related-info">
+                        <div class="related-name">MoMo</div>
+                        <div class="related-rating"><span class="related-star">★</span> 4.1 · 428 reviews</div>
+                    </div><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#CBD5E0" stroke-width="2">
+                        <path d="M9 18l6-6-6-6" />
+                    </svg>
+                </a>
+            </div>
+        </aside>
+    </div>
+
+    <!-- FOOTER -->
+    <footer id="footer-contact" style="background:var(--navy);padding:48px 2rem 28px;margin-top:2rem;">
+        <div style="max-width:1200px;margin:0 auto;">
+            <div style="display:flex;gap:3rem;flex-wrap:wrap;margin-bottom:36px;">
+                <div style="min-width:180px;">
+                    <a href="index.html" class="logo" style="color:#fff;margin-bottom:10px;display:flex;">Talent<span style="color:var(--accent);">Hub</span></a>
+                    <p style="font-size:13px;color:rgba(255,255,255,0.4);line-height:1.6;">The smartest way to find where you truly belong.</p>
+                </div>
+                <div style="flex:1;display:flex;gap:2.5rem;flex-wrap:wrap;justify-content:flex-end;">
+                    <div>
+                        <div style="font-size:12px;font-weight:700;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:12px;">For Job Seekers</div>
+                        <a href="index.html#jobs" style="display:block;color:rgba(255,255,255,0.55);text-decoration:none;font-size:13px;margin-bottom:8px;">Browse Jobs</a>
+                        <a href="companies.html" style="display:block;color:rgba(255,255,255,0.55);text-decoration:none;font-size:13px;margin-bottom:8px;">Company Reviews</a>
+                    </div>
+                    <div>
+                        <div style="font-size:12px;font-weight:700;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:12px;">For Employers</div>
+                        <a href="index.html#modal-employer" style="display:block;color:rgba(255,255,255,0.55);text-decoration:none;font-size:13px;margin-bottom:8px;">Post a Job</a>
+                    </div>
+                </div>
+            </div>
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.08);">
+                <span style="font-size:12px;color:rgba(255,255,255,0.3);">© 2026 TalentHub. All rights reserved.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL WRITE REVIEW -->
+    <div class="modal-overlay" id="modal-write">
+        <div class="modal">
+            <a href="#" class="modal-close">×</a>
+            <h2>Viết đánh giá cho Shopee</h2>
+            <p>Phản hồi trung thực của bạn giúp người khác đưa ra quyết định sự nghiệp tốt hơn.</p>
+
+            <div class="form-group">
+                <label>Đánh giá tổng quan</label>
+                <div style="display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:4px;">
+                    <input type="radio" name="stars" id="star5" style="display:none;">
+                    <label for="star5" style="font-size:30px;cursor:pointer;color:var(--surface2);transition:color 0.15s;" title="5 stars">★</label>
+                    <input type="radio" name="stars" id="star4" style="display:none;">
+                    <label for="star4" style="font-size:30px;cursor:pointer;color:var(--surface2);transition:color 0.15s;" title="4 stars">★</label>
+                    <input type="radio" name="stars" id="star3" style="display:none;">
+                    <label for="star3" style="font-size:30px;cursor:pointer;color:var(--surface2);transition:color 0.15s;" title="3 stars">★</label>
+                    <input type="radio" name="stars" id="star2" style="display:none;">
+                    <label for="star2" style="font-size:30px;cursor:pointer;color:var(--surface2);transition:color 0.15s;" title="2 stars">★</label>
+                    <input type="radio" name="stars" id="star1" style="display:none;">
+                    <label for="star1" style="font-size:30px;cursor:pointer;color:var(--surface2);transition:color 0.15s;" title="1 star">★</label>
+                </div>
+                <style>
+                    #star5:checked~label { color: var(--gold) !important; }
+                    #star4:checked~label[for="star4"],
+                    #star4:checked~label[for="star3"],
+                    #star4:checked~label[for="star2"],
+                    #star4:checked~label[for="star1"] { color: var(--gold) !important; }
+                    #star3:checked~label[for="star3"],
+                    #star3:checked~label[for="star2"],
+                    #star3:checked~label[for="star1"] { color: var(--gold) !important; }
+                    #star2:checked~label[for="star2"],
+                    #star2:checked~label[for="star1"] { color: var(--gold) !important; }
+                    #star1:checked~label[for="star1"] { color: var(--gold) !important; }
+                </style>
+            </div>
+
+            <div class="form-group"><label>Chức danh công việc</label><input type="text" placeholder="e.g. Senior Software Engineer"></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px;">
+                <div class="form-group" style="margin-bottom:0"><label>Trạng thái</label>
+                    <select style="width:100%;padding:10px 14px;border-radius:var(--radius);border:1.5px solid var(--border);font-family:inherit;font-size:14px;outline:none;background:var(--white);color:var(--text-primary);">
+                        <option>Current Employee</option>
+                        <option>Former Employee</option>
+                        <option>Intern</option>
+                    </select>
+                </div>
+                <div class="form-group" style="margin-bottom:0"><label>Địa điểm</label><input type="text" placeholder="HCM City"></div>
+            </div>
+
+            <div class="form-group">
+                <label>Aspect Ratings</label>
+                <div class="aspect-ratings">
+                    <div class="aspect-item"><label>Work–Life Balance</label><input type="range" class="aspect-slider" min="1" max="5" step="0.5" value="3"></div>
+                    <div class="aspect-item"><label>Compensation</label><input type="range" class="aspect-slider" min="1" max="5" step="0.5" value="3"></div>
+                    <div class="aspect-item"><label>Culture</label><input type="range" class="aspect-slider" min="1" max="5" step="0.5" value="3"></div>
+                    <div class="aspect-item"><label>Management</label><input type="range" class="aspect-slider" min="1" max="5" step="0.5" value="3"></div>
+                </div>
+            </div>
+
+            <div class="form-group"><label>Tiêu đề đánh giá</label><input type="text" placeholder="Tóm tắt trải nghiệm của bạn trong một dòng"></div>
+            <div class="form-group"><label>Ưu điểm (Pros)</label><textarea placeholder="Điều gì làm bạn hài lòng nhất?"></textarea></div>
+            <div class="form-group"><label>Nhược điểm (Cons)</label><textarea placeholder="Những điểm cần cải thiện?"></textarea></div>
+            <div style="display:flex;gap:10px;margin-top:4px;">
+                <a href="#" class="btn btn-outline" style="flex:1;justify-content:center;border-radius:12px;padding:12px;display:flex;">Hủy</a>
+                <a href="#" class="btn btn-accent" style="flex:2;justify-content:center;border-radius:12px;padding:12px;color:var(--navy);display:flex;">Gửi Đánh Giá</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

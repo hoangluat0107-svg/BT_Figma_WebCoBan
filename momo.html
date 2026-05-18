@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoMo Profile &amp; Reviews — TalentHub</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/preview.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="nav-inner">
+            <a href="index.html" class="logo">Talent<span class="logo-dot">Hub</span></a>
+            <div class="nav-search">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.35-4.35" />
+                </svg>
+                <input type="text" placeholder="Search companies, roles…">
+            </div>
+            <div class="nav-links">
+                <a href="index.html#home">Home</a>
+                <a href="index.html#jobs">Jobs</a>
+                <a href="companies.html" class="active">Companies</a>
+                <a href="#footer-contact">Contact</a>
+                <a href="index.html#modal-login" class="btn btn-outline btn-sm">Sign In</a>
+                <a href="#modal-write" class="btn btn-accent btn-sm">Write a Review</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+        <div class="hero-grid"></div>
+        <div class="page-hero-inner">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <span>›</span><a href="companies.html">Companies</a>
+                <span>›</span><span style="color:rgba(255,255,255,0.8);">MoMo</span>
+            </div>
+            <div class="company-profile-row">
+                <div class="company-logo-lg" style="background:#FFF3E0; color:#E65100;">M</div>
+                <div class="company-info-main">
+                    <div class="company-name-row">
+                        <h1>MoMo (M-Service)</h1>
+                        <span class="verified-badge">
+                            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            Verified
+                        </span>
+                    </div>
+                    <div class="company-meta-tags">
+                        <span class="meta-tag">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+                                <circle cx="12" cy="10" r="3" />
+                            </svg>
+                            Lầu M, Toà nhà Phú Mỹ Hưng, Quận 7, TP. HCM
+                        </span>
+                        <span class="meta-tag">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <rect x="2" y="7" width="20" height="14" rx="2" />
+                                <path d="M16 7V5a2 2 0 00-4 0v2M8 7V5a2 2 0 00-4 0v2" />
+                            </svg>
+                            Fintech · Super App · Financial Technology
+                        </span>
+                        <span class="meta-tag">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+                                <circle cx="9" cy="7" r="4" />
+                            </svg>
+                            1,500–2,000 employees
+                        </span>
+                        <span class="meta-tag">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                            </svg>
+                            Founded 2007
+                        </span>
+                    </div>
+                    <div class="hero-rating-summary">
+                        <div>
+                            <div class="rating-big">4.1</div>
+                            <div class="rating-stars-big">
+                                <span class="star-icon filled">★</span><span class="star-icon filled">★</span><span
+                                    class="star-icon filled">★</span><span class="star-icon filled">★</span><span
+                                    class="star-icon empty">★</span>
+                            </div>
+                            <div class="rating-meta-text">Based on 428 reviews</div>
+                        </div>
+                        <div style="display:flex;flex-direction:column;gap:6px;">
+                            <div style="font-size:13px;color:rgba(255,255,255,0.7);"><span
+                                    style="color:var(--green);font-weight:700;">81%</span> recommend to a friend</div>
+                            <div style="font-size:13px;color:rgba(255,255,255,0.7);"><span
+                                    style="color:var(--accent);font-weight:700;">78%</span> positive CEO approval</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-cta-row">
+                    <a href="#modal-write" class="btn btn-accent">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <path d="M12 20h9" />
+                            <path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z" />
+                        </svg>
+                        Write a Review
+                    </a>
+                    <a href="index.html#jobs" class="btn btn-outline" style="color:#fff; border-color:rgba(255,255,255,0.3);">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="2" y="7" width="20" height="14" rx="2" />
+                            <path d="M16 7V5a2 2 0 00-4 0v2" />
+                        </svg>
+                        View Jobs (67)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN LAYOUT -->
+    <div class="main-layout">
+        
+        <!-- MAIN CONTENT COLUMN -->
+        <div class="reviews-col">
+
+            <!-- ── ABOUT COMPANY SECTION ── -->
+            <div class="review-card" style="padding: 32px; border-top: 4px solid var(--accent); margin-bottom: 32px;">
+                <h2 style="font-family: 'Sora', sans-serif; font-size: 24px; color: var(--navy); margin-bottom: 16px;">Về MoMo (M-Service)</h2>
+                <p style="font-size: 14.5px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 24px;">
+                    Trực thuộc Công ty Cổ phần Dịch vụ Di động Trực tuyến (M-Service), <strong>MoMo</strong> tự hào là Siêu ứng dụng (Super App) và nền tảng thanh toán số 1 tại Việt Nam. Với sứ mệnh dùng công nghệ để mang lại sự bình đẳng trong việc tiếp cận các dịch vụ tài chính (Financial Inclusion), MoMo đã và đang thay đổi hoàn toàn thói quen thanh toán của hàng chục triệu người dân, hướng tới một xã hội không tiền mặt tiện lợi, an toàn và minh bạch.
+                </p>
+
+                <h3 style="font-family: 'Sora', sans-serif; font-size: 16px; color: var(--navy); margin-bottom: 12px; border-left: 3px solid var(--accent); padding-left: 10px;">Dấu ấn & Cột mốc nổi bật</h3>
+                <ul style="font-size: 14px; color: var(--text-secondary); line-height: 1.8; margin-bottom: 28px; padding-left: 20px;">
+                    <li><strong>2007:</strong> M-Service chính thức được thành lập.</li>
+                    <li><strong>2014:</strong> Đột phá với việc ra mắt ứng dụng Ví điện tử MoMo trên hệ điều hành iOS và Android.</li>
+                    <li><strong>2021:</strong> Chính thức trở thành <strong>Kỳ lân công nghệ (Unicorn)</strong> của Việt Nam sau vòng gọi vốn Series E trị giá 200 triệu USD.</li>
+                    <li><strong>Hiện tại:</strong> Phục vụ hơn <strong>31 triệu người dùng</strong>, hợp tác với hơn 50.000 đối tác, sở hữu 140.000+ điểm chấp nhận thanh toán và liên kết trực tiếp với trên 32 ngân hàng trong và ngoài nước.</li>
+                </ul>
+
+                <h3 style="font-family: 'Sora', sans-serif; font-size: 16px; color: var(--navy); margin-bottom: 16px; border-left: 3px solid var(--accent); padding-left: 10px;">Hệ sinh thái Sản phẩm & Dịch vụ</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 28px;">
+                    <div style="background: var(--surface); padding: 18px; border-radius: var(--radius); border: 1px solid var(--border);">
+                        <div style="font-weight: 700; color: var(--navy); margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">💳 Thanh toán thông minh</div>
+                        <div style="font-size: 13px; color: var(--text-secondary); line-height: 1.6;">Thanh toán hóa đơn điện/nước, mua sắm online/offline quét mã QR, chuyển nhận tiền siêu tốc 24/7, đặt vé máy bay, tàu xe, vé xem phim.</div>
+                    </div>
+                    <div style="background: var(--surface); padding: 18px; border-radius: var(--radius); border: 1px solid var(--border);">
+                        <div style="font-weight: 700; color: var(--navy); margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">📈 Dịch vụ Tài chính</div>
+                        <div style="font-size: 13px; color: var(--text-secondary); line-height: 1.6;">Đột phá với Ví Trả Sau, Tiết kiệm Online sinh lời mỗi ngày, Đầu tư Chứng chỉ quỹ, Mua bảo hiểm và Vay nhanh. Cung cấp giải pháp tài chính toàn diện.</div>
+                    </div>
+                    <div style="background: var(--surface); padding: 18px; border-radius: var(--radius); border: 1px solid var(--border);">
+                        <div style="font-weight: 700; color: var(--navy); margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">🎮 Giải trí & Mini App</div>
+                        <div style="font-size: 13px; color: var(--text-secondary); line-height: 1.6;">Tích hợp đa dạng Mini App, chương trình thiện nguyện (Heo Đất MoMo), và các chiến dịch game tương tác thu hút hàng triệu user như "Lắc Xì", "Thành phố MoMo".</div>
+                    </div>
+                    <div style="background: var(--surface); padding: 18px; border-radius: var(--radius); border: 1px solid var(--border);">
+                        <div style="font-weight: 700; color: var(--navy); margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">🏪 Giải pháp Doanh nghiệp</div>
+                        <div style="font-size: 13px; color: var(--text-secondary); line-height: 1.6;">Cung cấp cổng thanh toán an toàn, nền tảng phân phối và giải pháp Marketing (Mini App Ecosystem) cho hàng vạn doanh nghiệp SME và tập đoàn lớn.</div>
+                    </div>
+                </div>
+
+                <h3 style="font-family: 'Sora', sans-serif; font-size: 16px; color: var(--navy); margin-bottom: 12px; border-left: 3px solid var(--accent); padding-left: 10px;">Môi trường làm việc & Công nghệ Lõi</h3>
+                <p style="font-size: 14px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 0;">
+                    Tại MoMo, <strong>"Innovation"</strong> (Đổi mới sáng tạo) chính là DNA. Khối Công nghệ (Engineering & Data) quy tụ hàng ngàn kỹ sư xuất sắc, trực tiếp giải quyết các bài toán hóc búa về Big Data, ứng dụng Trí tuệ nhân tạo (AI/ML) vào Gợi ý thông minh, eKYC và chống gian lận (Anti-Fraud). Hệ thống High-concurrency của MoMo có khả năng xử lý hàng chục ngàn giao dịch mỗi giây (TPS). MoMo đề cao văn hóa làm việc phẳng, khuyến khích thử nghiệm nhanh (Fail-fast, Learn-fast), làm việc theo mô hình Agile Squads và luôn đặt người dùng làm trọng tâm (User-centric).
+                </p>
+            </div>
+
+            <h2 style="font-family: 'Sora', sans-serif; font-size: 20px; color: var(--navy); margin-bottom: 16px;">Đánh giá từ nhân viên (428)</h2>
+
+            <!-- Filter / Sort Bar -->
+            <div class="filter-sort-bar">
+                <span>Filter:</span>
+                <input class="filter-radio" type="radio" name="rf" id="rf-all" checked>
+                <label class="filter-chip" for="rf-all">All Reviews</label>
+                <input class="filter-radio" type="radio" name="rf" id="rf-5">
+                <label class="filter-chip" for="rf-5">⭐ 5</label>
+                <input class="filter-radio" type="radio" name="rf" id="rf-4">
+                <label class="filter-chip" for="rf-4">⭐ 4</label>
+                <input class="filter-radio" type="radio" name="rf" id="rf-3">
+                <label class="filter-chip" for="rf-3">⭐ 3</label>
+                <input class="filter-radio" type="radio" name="rf" id="rf-12">
+                <label class="filter-chip" for="rf-12">⭐ 1–2</label>
+                <select class="sort-select">
+                    <option>Most Recent</option>
+                    <option>Most Helpful</option>
+                    <option>Highest Rated</option>
+                    <option>Lowest Rated</option>
+                </select>
+            </div>
+
+            <!-- REVIEW 1 — Featured -->
+            <div class="review-card">
+                <div class="featured-badge">⭐ Featured</div>
+                <div class="review-header">
+                    <div class="reviewer-avatar" style="background:linear-gradient(135deg,#f2994a,#f2c94c);">H</div>
+                    <div class="reviewer-info">
+                        <div class="review-stars"><span class="s f">★</span><span class="s f">★</span><span class="s f">★</span><span class="s f">★</span><span class="s e">★</span></div>
+                        <div class="reviewer-name">Hải Đăng</div>
+                        <div class="reviewer-role">Product Owner <span class="sep">·</span> HCM City <span class="sep">·</span> Current Employee · 1 year</div>
+                    </div>
+                    <div class="review-score-badge">4.0</div>
+                </div>
+                <div class="review-title">"Nhịp độ rất nhanh, làm chủ sản phẩm cốt lõi cực kỳ hấp dẫn"</div>
+                <div class="review-body">Làm việc ở MoMo có tốc độ ra mắt sản phẩm rất lớn. Cho phép bạn thử sai, học hỏi và cải thiện liên tục. Các chiến dịch lớn như "Lắc Xì" hay "Heo Đất MoMo" mang đến các bài toán thiết kế sản phẩm sáng tạo và thực tế cho hơn 30 triệu người dùng, giúp nâng cao tư duy sản phẩm cực kỳ nhanh chóng.</div>
+                <div class="pros-cons">
+                    <div class="pros-box">
+                        <strong><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Pros</strong>
+                        <p>Cơ hội thăng tiến tốt nếu thể hiện hiệu suất xuất sắc. Văn hóa làm việc phẳng, sếp lắng nghe và tôn trọng ý kiến cá nhân.</p>
+                    </div>
+                    <div class="cons-box">
+                        <strong><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Cons</strong>
+                        <p>Lượng công việc tương đối nhiều và dồn dập vào cuối năm. Quy trình phối hợp liên phòng ban đôi lúc còn rườm rà do hệ thống phình to.</p>
+                    </div>
+                </div>
+                <div class="review-tags"><span class="review-tag">Fintech</span><span class="review-tag">Agile Squads</span><span class="review-tag">High Velocity</span></div>
+                <div class="review-footer">
+                    <div class="review-date">📅 May 10, 2026</div>
+                    <div class="review-helpful">
+                        <span class="helpful-label">Helpful?</span>
+                        <input class="helpful-check" type="checkbox" id="h1u"><label class="helpful-btn" for="h1u">👍 32</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- REVIEW 2 — Tech Focus -->
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="reviewer-avatar" style="background:linear-gradient(135deg,#00c6ff,#0072ff);">T</div>
+                    <div class="reviewer-info">
+                        <div class="review-stars"><span class="s f">★</span><span class="s f">★</span><span class="s f">★</span><span class="s f">★</span><span class="s f">★</span></div>
+                        <div class="reviewer-name">Thúy Nguyễn</div>
+                        <div class="reviewer-role">Senior Frontend Developer <span class="sep">·</span> HCM City <span class="sep">·</span> Current Employee · 3 years</div>
+                    </div>
+                    <div class="review-score-badge">5.0</div>
+                </div>
+                <div class="review-title">"Thiên đường cho kỹ sư Frontend - Hệ sinh thái Design System rất xịn"</div>
+                <div class="review-body">Tôi đã làm việc ở đây qua nhiều dự án Mini App. MoMo đầu tư cực kỳ bài bản cho Design System và hạ tầng CI/CD của khối Frontend. Chúng tôi phát triển các ứng dụng bằng React Native, ReactJS và kiến trúc Micro-Frontend giúp chia nhỏ mã nguồn cực kỳ thông minh. Bạn sẽ học được cách tối ưu hiệu năng màn hình để app mượt trên cả điện thoại cấu hình yếu.</div>
+                <div class="pros-cons">
+                    <div class="pros-box">
+                        <strong><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Pros</strong>
+                        <p>Tech stack hiện đại, tài liệu nội bộ (documentation) được xây dựng kỹ lưỡng, cấp Macbook Pro xịn để code.</p>
+                    </div>
+                    <div class="cons-box">
+                        <strong><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Cons</strong>
+                        <p>Vì app tích hợp quá nhiều tính năng, việc test hồi quy (regression test) trước khi release cực kỳ căng thẳng.</p>
+                    </div>
+                </div>
+                <div class="review-tags"><span class="review-tag">React Native</span><span class="review-tag">Design System</span><span class="review-tag">Micro-Frontend</span></div>
+                <div class="review-footer">
+                    <div class="review-date">📅 April 15, 2026</div>
+                    <div class="review-helpful">
+                        <span class="helpful-label">Helpful?</span>
+                        <input class="helpful-check" type="checkbox" id="h2u"><label class="helpful-btn" for="h2u">👍 45</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- REVIEW 3 — DevOps & Operations -->
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="reviewer-avatar" style="background:linear-gradient(135deg,#f12711,#f5af19);">M</div>
+                    <div class="reviewer-info">
+                        <div class="review-stars"><span class="s f">★</span><span class="s f">★</span><span class="s f">★</span><span class="s e">★</span><span class="s e">★</span></div>
+                        <div class="reviewer-name">Minh Hoàng</div>
+                        <div class="reviewer-role">Cloud DevOps Engineer <span class="sep">·</span> HCM City <span class="sep">·</span> Former Employee · 2 years</div>
+                    </div>
+                    <div class="review-score-badge" style="background:var(--gold);">3.0</div>
+                </div>
+                <div class="review-title">"Quy mô hạ tầng cực lớn, học hỏi siêu nhiều nhưng áp lực On-call cao"</div>
+                <div class="review-body">Về mặt kỹ thuật, hệ thống Kubernetes và Cloud của MoMo thuộc dạng khủng bậc nhất Việt Nam để chịu tải hàng triệu giao dịch mỗi phút. Học được rất nhiều về Kafka, Redis Cluster và giải pháp bảo mật dữ liệu PCI-DSS. Tuy nhiên, áp lực On-call ngoài giờ rất căng. Nếu hệ thống thanh toán gặp sự cố lúc 2h sáng, bạn phải dậy xử lý ngay lập tức vì liên quan trực tiếp đến dòng tiền khách hàng.</div>
+                <div class="pros-cons">
+                    <div class="pros-box">
+                        <strong><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Pros</strong>
+                        <p>Lương cứng cạnh tranh cao trên thị trường, đồng nghiệp DevOps xuất sắc, học được nhiều công nghệ lõi.</p>
+                    </div>
+                    <div class="cons-box">
+                        <strong><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Cons</strong>
+                        <p>Work-life balance kém. Trực ca (On-call) khá mệt mỏi, đặc biệt trong các dịp lễ tết hay giờ vàng săn sale.</p>
+                    </div>
+                </div>
+                <div class="review-tags"><span class="review-tag">Kubernetes</span><span class="review-tag">High Scale</span><span class="review-tag">DevOps On-call</span></div>
+                <div class="review-footer">
+                    <div class="review-date">📅 March 02, 2026</div>
+                    <div class="review-helpful">
+                        <span class="helpful-label">Helpful?</span>
+                        <input class="helpful-check" type="checkbox" id="h3u"><label class="helpful-btn" for="h3u">👍 28</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- REVIEW 4 — UI/UX Designer -->
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="reviewer-avatar" style="background:linear-gradient(135deg,#e100ff,#7f00ff);">Q</div>
+                    <div class="reviewer-info">
+                        <div class="review-stars"><span class="s f">★</span><span class="s f">★</span><span class="s f">★</span><span class="s f">★</span><span class="s f">★</span></div>
+                        <div class="reviewer-name">Quốc Bảo</div>
+                        <div class="reviewer-role">UI/UX Designer <span class="sep">·</span> HCM City <span class="sep">·</span> Current Employee · 1.5 years</div>
+                    </div>
+                    <div class="review-score-badge">4.5</div>
+                </div>
+                <div class="review-title">"Quy trình thiết kế dựa trên dữ liệu rất văn minh"</div>
+                <div class="review-body">Ở MoMo, designer không thiết kế theo cảm tính. Mọi luồng trải nghiệm người dùng (UX) đều phải được đo lường bằng chỉ số A/B Testing, Heatmap và Conversion Rate rất rõ ràng từ đội ngũ Data Analytics. Điều này giúp Designer chứng minh được giá trị thực của thiết kế đối với sự phát triển doanh nghiệp. Môi trường cực kỳ sáng tạo và tôn trọng chuyên môn.</div>
+                <div class="pros-cons">
+                    <div class="pros-box">
+                        <strong><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Pros</strong>
+                        <p>Làm việc trực tiếp với Product Manager để hiểu sâu hành vi khách hàng, văn phòng đẹp, đồng nghiệp trẻ.</p>
+                    </div>
+                    <div class="cons-box">
+                        <strong><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Cons</strong>
+                        <p>Tốc độ release tính năng quá nhanh dẫn đến đôi khi không đủ thời gian nghiên cứu người dùng (User Research) thật sâu.</p>
+                    </div>
+                </div>
+                <div class="review-tags"><span class="review-tag">Data-Driven UX</span><span class="review-tag">A/B Testing</span><span class="review-tag">Figma Workflow</span></div>
+                <div class="review-footer">
+                    <div class="review-date">📅 January 18, 2026</div>
+                    <div class="review-helpful">
+                        <span class="helpful-label">Helpful?</span>
+                        <input class="helpful-check" type="checkbox" id="h4u"><label class="helpful-btn" for="h4u">👍 19</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- REVIEW 5 — Customer Service -->
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="reviewer-avatar" style="background:linear-gradient(135deg,#11998e,#38ef7d);">L</div>
+                    <div class="reviewer-info">
+                        <div class="review-stars"><span class="s f">★</span><span class="s f">★</span><span class="s e">★</span><span class="s e">★</span><span class="s e">★</span></div>
+                        <div class="reviewer-name">Lan Hương</div>
+                        <div class="reviewer-role">Customer Experience Specialist <span class="sep">·</span> HCM City <span class="sep">·</span> Former Employee · 8 months</div>
+                    </div>
+                    <div class="review-score-badge" style="background:#FF4E4E;">2.0</div>
+                </div>
+                <div class="review-title">"Áp lực KPI chăm sóc khách hàng cực kỳ nặng nề"</div>
+                <div class="review-body">Đối với các khối vận hành (Operations/CS) thì môi trường khá khắc nghiệt. Hệ thống thanh toán thỉnh thoảng lỗi hoặc nghẽn giao dịch sẽ dẫn đến hàng ngàn cuộc gọi khiếu nại dồn dập, tạo áp lực khủng khiếp cho điện thoại viên. KPI về thời gian xử lý và mức độ hài lòng được siết rất chặt trong khi lực lượng mỏng. Tuy nhiên, sếp trực tiếp rất tâm lý và đây là chỗ tốt để rèn luyện kỹ năng giao tiếp.</div>
+                <div class="pros-cons">
+                    <div class="pros-box">
+                        <strong><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Pros</strong>
+                        <p>Môi trường chuyên nghiệp, sếp trực tiếp bảo vệ nhân viên, lương trả đúng ngày và đóng bảo hiểm đầy đủ.</p>
+                    </div>
+                    <div class="cons-box">
+                        <strong><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Cons</strong>
+                        <p>Xoay ca kíp liên tục, áp lực khách hàng lớn, tỷ lệ nghỉ việc (attrition rate) ở bộ phận này rất cao.</p>
+                    </div>
+                </div>
+                <div class="review-tags"><span class="review-tag">High Turn Over</span><span class="review-tag">Customer Support</span><span class="review-tag">Shift Work</span></div>
+                <div class="review-footer">
+                    <div class="review-date">📅 December 05, 2025</div>
+                    <div class="review-helpful">
+                        <span class="helpful-label">Helpful?</span>
+                        <input class="helpful-check" type="checkbox" id="h5u"><label class="helpful-btn" for="h5u">👍 51</label>
+                    </div>
+                </div>
+                <!-- MoMo HR Reply -->
+                <div class="employer-reply">
+                    <div class="reply-header">
+                        <div class="company-logo-lg"
+                            style="width:22px;height:22px;font-size:10px;border-radius:5px;background:#E65100;color:#fff;box-shadow:none;">
+                            M</div>MoMo HR Team — Official Response
+                    </div>
+                    <div class="reply-body">Chào Hương, chúng mình ghi nhận sâu sắc phản hồi từ bạn về khối Chăm sóc Khách hàng (CS). Trong quý 1/2026, MoMo đã chính thức nâng cấp hệ thống tổng đài AI tự động trả lời các câu hỏi cơ bản, giúp giảm tới 40% tải lượng cuộc gọi trực tiếp cho nhân viên, đồng thời cải thiện đáng kể KPI giờ giấc ca kíp cho toàn đội ngũ CS. Chúc bạn gặt hái nhiều thành công trên chặng đường mới!</div>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <a href="#" class="page-btn">‹</a>
+                <a href="#" class="page-btn active">1</a>
+                <a href="#" class="page-btn">2</a>
+                <span style="color:var(--text-muted);font-size:14px;display:flex;align-items:center;">…</span>
+                <a href="#" class="page-btn">14</a>
+                <a href="#" class="page-btn">›</a>
+            </div>
+
+        </div><!-- /reviews-col -->
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="write-review-cta">
+                <h3>Share your experience</h3>
+                <p>Help thousands of job seekers make informed decisions with your honest review.</p>
+                <a href="#modal-write" class="btn btn-accent"
+                    style="width:100%;justify-content:center;border-radius:12px;padding:12px;font-size:14px;display:flex;">✍️
+                    Write a Review</a>
+            </div>
+
+            <div class="rating-breakdown">
+                <h3>Rating Breakdown</h3>
+                <div class="bar-row">
+                    <span class="bar-label">Work–Life Balance</span>
+                    <div class="bar-track"><div class="bar-fill" style="width:70%"></div></div>
+                    <span class="bar-val">3.5</span>
+                </div>
+                <div class="bar-row">
+                    <span class="bar-label">Compensation</span>
+                    <div class="bar-track"><div class="bar-fill" style="width:82%"></div></div>
+                    <span class="bar-val">4.1</span>
+                </div>
+                <div class="bar-row">
+                    <span class="bar-label">Culture & Values</span>
+                    <div class="bar-track"><div class="bar-fill" style="width:84%"></div></div>
+                    <span class="bar-val">4.2</span>
+                </div>
+                <div class="bar-row">
+                    <span class="bar-label">Career Growth</span>
+                    <div class="bar-track"><div class="bar-fill" style="width:86%"></div></div>
+                    <span class="bar-val">4.3</span>
+                </div>
+                <div class="bar-row">
+                    <span class="bar-label">Management</span>
+                    <div class="bar-track"><div class="bar-fill" style="width:76%"></div></div>
+                    <span class="bar-val">3.8</span>
+                </div>
+                <div class="sentiment-section">
+                    <div class="sentiment-title">Common Themes</div>
+                    <div class="sentiment-grid">
+                        <span class="sentiment-pill pos">✓ Mini App scale</span>
+                        <span class="sentiment-pill pos">✓ Data-driven UX</span>
+                        <span class="sentiment-pill pos">✓ Good hardwares</span>
+                        <span class="sentiment-pill pos">✓ Smart leaders</span>
+                        <span class="sentiment-pill neg">✗ High pressure</span>
+                        <span class="sentiment-pill neg">✗ Hard on-call</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-card">
+                <h3>Company at a Glance</h3>
+                <div class="quick-stat-grid">
+                    <div class="quick-stat">
+                        <div class="quick-stat-num">4.1</div>
+                        <div class="quick-stat-lbl">Overall Rating</div>
+                    </div>
+                    <div class="quick-stat">
+                        <div class="quick-stat-num">428</div>
+                        <div class="quick-stat-lbl">Total Reviews</div>
+                    </div>
+                    <div class="quick-stat">
+                        <div class="quick-stat-num">81%</div>
+                        <div class="quick-stat-lbl">Recommend</div>
+                    </div>
+                    <div class="quick-stat">
+                        <div class="quick-stat-num">67</div>
+                        <div class="quick-stat-lbl">Open Roles</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-card">
+                <h3>Similar Companies</h3>
+                <a class="related-company" href="shopee.html">
+                    <div class="related-logo" style="background:#E3F2FD;color:#1565C0;">S</div>
+                    <div class="related-info">
+                        <div class="related-name">Shopee</div>
+                        <div class="related-rating"><span class="related-star">★</span> 4.2 · 1,284 reviews</div>
+                    </div><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#CBD5E0" stroke-width="2">
+                        <path d="M9 18l6-6-6-6" />
+                    </svg>
+                </a>
+                <a class="related-company" href="vng.html">
+                    <div class="related-logo" style="background:#F3E5F5;color:#6A1B9A;">V</div>
+                    <div class="related-info">
+                        <div class="related-name">VNG Corporation</div>
+                        <div class="related-rating"><span class="related-star">★</span> 4.3 · 612 reviews</div>
+                    </div><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#CBD5E0" stroke-width="2">
+                        <path d="M9 18l6-6-6-6" />
+                    </svg>
+                </a>
+            </div>
+        </aside>
+    </div>
+
+    <!-- FOOTER -->
+    <footer id="footer-contact" style="background:var(--navy);padding:48px 2rem 28px;margin-top:2rem;">
+        <div style="max-width:1200px;margin:0 auto;">
+            <div style="display:flex;gap:3rem;flex-wrap:wrap;margin-bottom:36px;">
+                <div style="min-width:180px;">
+                    <a href="index.html" class="logo" style="color:#fff;margin-bottom:10px;display:flex;">Talent<span style="color:var(--accent);">Hub</span></a>
+                    <p style="font-size:13px;color:rgba(255,255,255,0.4);line-height:1.6;">The smartest way to find where you truly belong.</p>
+                </div>
+                <div style="flex:1;display:flex;gap:2.5rem;flex-wrap:wrap;justify-content:flex-end;">
+                    <div>
+                        <div style="font-size:12px;font-weight:700;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:12px;">For Job Seekers</div>
+                        <a href="index.html#jobs" style="display:block;color:rgba(255,255,255,0.55);text-decoration:none;font-size:13px;margin-bottom:8px;">Browse Jobs</a>
+                        <a href="companies.html" style="display:block;color:rgba(255,255,255,0.55);text-decoration:none;font-size:13px;margin-bottom:8px;">Company Reviews</a>
+                    </div>
+                    <div>
+                        <div style="font-size:12px;font-weight:700;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:12px;">For Employers</div>
+                        <a href="index.html#modal-employer" style="display:block;color:rgba(255,255,255,0.55);text-decoration:none;font-size:13px;margin-bottom:8px;">Post a Job</a>
+                    </div>
+                </div>
+            </div>
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.08);">
+                <span style="font-size:12px;color:rgba(255,255,255,0.3);">© 2026 TalentHub. All rights reserved.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ══ MODALS — CSS :target only, zero JS ══ -->
+
+    <!-- WRITE REVIEW -->
+    <div class="modal-overlay" id="modal-write">
+        <div class="modal">
+            <a href="#" class="modal-close">×</a>
+            <h2>Viết đánh giá cho MoMo</h2>
+            <p>Phản hồi trung thực của bạn giúp người khác đưa ra quyết định sự nghiệp tốt hơn.</p>
+
+            <div class="form-group">
+                <label>Đánh giá tổng quan</label>
+                <div style="display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:4px;">
+                    <input type="radio" name="stars" id="star5" style="display:none;">
+                    <label for="star5" style="font-size:30px;cursor:pointer;color:var(--surface2);transition:color 0.15s;" title="5 stars">★</label>
+                    <input type="radio" name="stars" id="star4" style="display:none;">
+                    <label for="star4" style="font-size:30px;cursor:pointer;color:var(--surface2);transition:color 0.15s;" title="4 stars">★</label>
+                    <input type="radio" name="stars" id="star3" style="display:none;">
+                    <label for="star3" style="font-size:30px;cursor:pointer;color:var(--surface2);transition:color 0.15s;" title="3 stars">★</label>
+                    <input type="radio" name="stars" id="star2" style="display:none;">
+                    <label for="star2" style="font-size:30px;cursor:pointer;color:var(--surface2);transition:color 0.15s;" title="2 stars">★</label>
+                    <input type="radio" name="stars" id="star1" style="display:none;">
+                    <label for="star1" style="font-size:30px;cursor:pointer;color:var(--surface2);transition:color 0.15s;" title="1 star">★</label>
+                </div>
+                <style>
+                    #star5:checked~label { color: var(--gold) !important; }
+                    #star4:checked~label[for="star4"],
+                    #star4:checked~label[for="star3"],
+                    #star4:checked~label[for="star2"],
+                    #star4:checked~label[for="star1"] { color: var(--gold) !important; }
+                    #star3:checked~label[for="star3"],
+                    #star3:checked~label[for="star2"],
+                    #star3:checked~label[for="star1"] { color: var(--gold) !important; }
+                    #star2:checked~label[for="star2"],
+                    #star2:checked~label[for="star1"] { color: var(--gold) !important; }
+                    #star1:checked~label[for="star1"] { color: var(--gold) !important; }
+                </style>
+            </div>
+
+            <div class="form-group"><label>Chức danh công việc</label><input type="text" placeholder="e.g. Senior Software Engineer"></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px;">
+                <div class="form-group" style="margin-bottom:0"><label>Trạng thái</label>
+                    <select style="width:100%;padding:10px 14px;border-radius:var(--radius);border:1.5px solid var(--border);font-family:inherit;font-size:14px;outline:none;background:var(--white);color:var(--text-primary);">
+                        <option>Current Employee</option>
+                        <option>Former Employee</option>
+                        <option>Intern</option>
+                    </select>
+                </div>
+                <div class="form-group" style="margin-bottom:0"><label>Địa điểm</label><input type="text" placeholder="HCM City"></div>
+            </div>
+
+            <div class="form-group">
+                <label>Aspect Ratings</label>
+                <div class="aspect-ratings">
+                    <div class="aspect-item"><label>Work–Life Balance</label><input type="range" class="aspect-slider" min="1" max="5" step="0.5" value="3"></div>
+                    <div class="aspect-item"><label>Compensation</label><input type="range" class="aspect-slider" min="1" max="5" step="0.5" value="3"></div>
+                    <div class="aspect-item"><label>Culture</label><input type="range" class="aspect-slider" min="1" max="5" step="0.5" value="3"></div>
+                    <div class="aspect-item"><label>Management</label><input type="range" class="aspect-slider" min="1" max="5" step="0.5" value="3"></div>
+                </div>
+            </div>
+
+            <div class="form-group"><label>Tiêu đề đánh giá</label><input type="text" placeholder="Tóm tắt trải nghiệm của bạn trong một dòng"></div>
+            <div class="form-group"><label>Ưu điểm (Pros)</label><textarea placeholder="Điều gì làm bạn hài lòng nhất?"></textarea></div>
+            <div class="form-group"><label>Nhược điểm (Cons)</label><textarea placeholder="Những điểm cần cải thiện?"></textarea></div>
+            <div style="display:flex;gap:10px;margin-top:4px;">
+                <a href="#" class="btn btn-outline" style="flex:1;justify-content:center;border-radius:12px;padding:12px;display:flex;">Hủy</a>
+                <a href="#" class="btn btn-accent" style="flex:2;justify-content:center;border-radius:12px;padding:12px;color:var(--navy);display:flex;">Gửi Đánh Giá</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
