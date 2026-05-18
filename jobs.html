@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jobs — TalentHub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ============== RESET & BASE ============== */
+    *, *::before, *::after {
+      margin: 0; padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --navy: #061421;
+      --accent: #00c896;
+      --accent-light: #e9fbf5;
+      --accent-glow: rgba(0,200,150,.12);
+      --surface: #f7f9fc;
+      --surface2: #f1f5f9;
+      --white: #ffffff;
+      --border: #e5edf5;
+      --text: #32475b;
+      --muted: #64748b;
+      --radius: 20px;
+      --shadow: 0 4px 24px rgba(6,20,33,.08);
+      --shadow-hover: 0 18px 40px rgba(0,200,150,.14);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "DM Sans", sans-serif;
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    /* ============== NAVBAR ============== */
+    nav {
+      width: 100%;
+      height: 72px;
+      background: rgba(255,255,255,.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
+
+    .nav-inner {
+      max-width: 1280px;
+      height: 100%;
+      margin: auto;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .logo {
+      text-decoration: none;
+      font-family: "Sora", sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+    .logo span { color: var(--accent); }
+
+    .nav-search {
+      flex: 1;
+      max-width: 440px;
+      display: flex;
+      align-items: center;
+      background: var(--surface2);
+      border: 1.5px solid var(--border);
+      border-radius: 50px;
+      padding: 0 18px;
+      gap: 8px;
+      height: 42px;
+      transition: border-color .2s;
+    }
+    .nav-search:focus-within { border-color: var(--accent); }
+    .nav-search svg { color: var(--muted); flex-shrink: 0; }
+    .nav-search input {
+      border: none; background: transparent;
+      font-family: inherit; font-size: 14px;
+      color: var(--text); width: 100%; outline: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+    }
+
+    /* Nav links: normal anchors */
+    .nav-links > a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 14px;
+      padding: 8px 14px;
+      border-radius: 50px;
+      transition: background .2s, color .2s;
+      white-space: nowrap;
+    }
+    .nav-links > a:hover { background: var(--surface2); color: var(--navy); }
+
+    /* Nav item with mega-menu trigger */
+    .nav-item {
+      position: relative;
+      height: 72px;
+      display: flex;
+      align-items: center;
+    }
+
+    /* SPA nav buttons look like links */
+    .nav-btn {
+      background: none; border: none; cursor: pointer;
+      font-family: inherit; font-size: 14px; font-weight: 600;
+      color: var(--text); padding: 8px 14px; border-radius: 50px;
+      transition: background .2s, color .2s; display: flex; align-items: center; gap: 4px;
+    }
+    .nav-btn:hover, .nav-btn.active { background: var(--accent-light); color: var(--accent); }
+    .nav-btn svg { transition: transform .25s; }
+    .nav-item:hover .nav-btn > svg { transform: rotate(180deg); }
+
+    .btn {
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all .2s;
+      white-space: nowrap;
+    }
+    .btn-outline {
+      border: 1.5px solid var(--border);
+      background: none;
+      color: var(--text);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-accent {
+      border: none;
+      background: var(--accent);
+      color: white;
+    }
+    .btn-accent:hover { background: #00b882; }
+
+    /* ============== MEGA MENU ============== */
+    .mega-menu {
+      position: absolute;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 820px;
+      background: white;
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 60px rgba(0,0,0,.13);
+      padding: 20px;
+      display: none;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      pointer-events: none;
+    }
+
+    .nav-item:hover .mega-menu,
+    .mega-menu:hover {
+      display: grid;
+      pointer-events: auto;
+    }
+
+    .mega-block {
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 18px;
+    }
+    .mega-block h4 {
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    /* Mega menu links are SPA-aware buttons styled as links */
+    .mega-link {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: none; border: none;
+      font-family: inherit; font-size: 14px;
+      color: var(--text); font-weight: 500;
+      padding: 10px 12px;
+      border-radius: 12px;
+      margin-bottom: 4px;
+      cursor: pointer;
+      transition: background .2s, color .2s;
+    }
+    .mega-link:hover { background: var(--accent-light); color: var(--accent); }
+
+    .tag-pro {
+      background: orange; color: white;
+      padding: 2px 8px; border-radius: 20px; font-size: 11px;
+    }
+
+    /* ============== PAGE WRAPPER ============== */
+    .page-content {
+      animation: fadeIn .28s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============== TAB BAR (below header) ============== */
+    .tab-bar {
+      background: white;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 72px;
+      z-index: 100;
+    }
+    .tab-bar-inner {
+      max-width: 1280px;
+      margin: auto;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .tab-btn {
+      background: none; border: none;
+      font-family: inherit; font-size: 14px; font-weight: 600;
+      color: var(--muted); padding: 16px 18px;
+      cursor: pointer; position: relative;
+      transition: color .2s; white-space: nowrap;
+    }
+    .tab-btn::after {
+      content: '';
+      position: absolute; bottom: 0; left: 50%; right: 50%;
+      height: 2px; background: var(--accent);
+      border-radius: 2px 2px 0 0;
+      transition: left .25s, right .25s;
+    }
+    .tab-btn.active { color: var(--navy); }
+    .tab-btn.active::after { left: 18px; right: 18px; }
+    .tab-btn:hover:not(.active) { color: var(--text); }
+
+    /* ============== JOBS PAGE ============== */
+    .jobs-page {
+      max-width: 1280px;
+      margin: auto;
+      padding: 40px 32px;
+    }
+
+    .jobs-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .jobs-header h1 {
+      font-family: "Sora", sans-serif;
+      font-size: 48px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+    .jobs-header h1 span { color: var(--accent); }
+    .jobs-header p {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .jobs-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 24px;
+    }
+
+    /* FILTER */
+    .jobs-filter {
+      background: white;
+      border-radius: var(--radius);
+      padding: 24px;
+      border: 1px solid var(--border);
+      height: fit-content;
+      position: sticky;
+      top: 128px; /* nav + tab bar */
+    }
+    .jobs-filter h3 { font-size: 16px; font-family: "Sora", sans-serif; }
+
+    .filter-group { margin-top: 22px; }
+    .filter-group h4 { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 12px; }
+    .filter-group label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .filter-group input[type="radio"] { accent-color: var(--accent); }
+
+    /* JOB LIST */
+    .jobs-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .job-card {
+      background: white;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: grid;
+      grid-template-columns: 86px 1fr 160px;
+      gap: 20px;
+      align-items: center;
+      transition: all .25s;
+      cursor: pointer;
+    }
+    .job-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .job-logo {
+      width: 86px; height: 86px;
+      background: var(--accent-light);
+      color: var(--accent);
+      border-radius: 20px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px; font-weight: 800;
+      font-family: "Sora", sans-serif;
+      flex-shrink: 0;
+    }
+
+    .job-info h3 { font-size: 16px; margin-bottom: 6px; }
+    .job-info p { color: var(--muted); font-size: 14px; margin-bottom: 10px; }
+    .job-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .job-tags span {
+      background: var(--surface2);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .job-action { text-align: right; }
+    .job-action strong {
+      display: block;
+      color: var(--accent);
+      font-size: 15px;
+      margin-bottom: 14px;
+    }
+    .apply-btn {
+      border: none;
+      background: var(--accent);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    .apply-btn:hover { background: #00b882; }
+
+    /* ============== FEATURED JOBS SECTION ============== */
+    .featured-jobs-section {
+      margin-bottom: 48px;
+    }
+
+    .featured-jobs-heading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .featured-star { font-size: 22px; }
+    .featured-jobs-heading h2 {
+      font-family: "Sora", sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .featured-label {
+      background: var(--accent-light);
+      color: var(--accent);
+      padding: 3px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .featured-jobs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .featured-job-card {
+      background: white;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      text-align: center;
+      transition: all .25s;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .featured-job-card:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-3px);
+    }
+
+    .fj-logo {
+      width: 72px; height: 72px;
+      border-radius: 18px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px; font-weight: 800;
+      font-family: "Sora", sans-serif;
+      margin-bottom: 16px;
+    }
+
+    .fj-title {
+      font-family: "Sora", sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .fj-company {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
+    .fj-divider {
+      width: 100%;
+      height: 1px;
+      background: var(--border);
+      margin: 16px 0;
+    }
+
+    .fj-stats {
+      display: flex;
+      gap: 24px;
+      margin-bottom: 16px;
+    }
+    .fj-stat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .fj-stat strong {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .fj-stat span {
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .fj-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .fj-btn {
+      width: 100%;
+      border: none;
+      background: var(--navy);
+      color: white;
+      padding: 12px 20px;
+      border-radius: 50px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    .fj-btn:hover { background: #0a2235; }
+
+    /* ============== JOB DETAIL MODAL ============== */
+    .job-detail-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(6,20,33,.55);
+      backdrop-filter: blur(4px);
+      z-index: 2000;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 24px 16px;
+      overflow-y: auto;
+      animation: fadeIn .2s ease;
+    }
+
+    .job-detail-modal {
+      width: 100%;
+      max-width: 960px;
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 32px 80px rgba(6,20,33,.25);
+      animation: slideUp .3s ease;
+      margin: auto;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Job Detail Hero */
+    .jd-hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #0f2d48 100%);
+      padding: 32px 40px;
+      color: white;
+      position: relative;
+    }
+    .jd-close {
+      position: absolute;
+      top: 20px; right: 20px;
+      background: rgba(255,255,255,.1);
+      border: none; color: white;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .2s;
+    }
+    .jd-close:hover { background: rgba(255,255,255,.2); }
+
+    .jd-breadcrumb {
+      font-size: 12px;
+      color: rgba(255,255,255,.55);
+      margin-bottom: 20px;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .jd-breadcrumb a {
+      color: rgba(255,255,255,.55);
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .jd-breadcrumb a:hover { color: var(--accent); }
+
+    .jd-profile-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 24px;
+    }
+
+    .jd-logo {
+      width: 80px; height: 80px;
+      border-radius: 20px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 32px; font-weight: 800;
+      font-family: "Sora", sans-serif;
+      flex-shrink: 0;
+    }
+
+    .jd-info { flex: 1; }
+    .jd-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .jd-info h1 {
+      font-family: "Sora", sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+    }
+    .jd-verified {
+      background: rgba(0,200,150,.2);
+      color: var(--accent);
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid rgba(0,200,150,.3);
+    }
+
+    .jd-meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .jd-meta-tag {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      color: rgba(255,255,255,.75);
+    }
+
+    .jd-rating-row {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    .jd-rating-big {
+      font-family: "Sora", sans-serif;
+      font-size: 42px;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .jd-stars { color: #f5a623; font-size: 18px; letter-spacing: 2px; margin: 4px 0; }
+    .jd-rating-meta { font-size: 12px; color: rgba(255,255,255,.55); }
+    .jd-rec-stat { font-size: 13px; color: rgba(255,255,255,.7); }
+    .jd-rec-stat strong { color: var(--accent); }
+
+    .jd-hero-cta {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-left: auto;
+    }
+    .jd-hero-cta .btn {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 14px; padding: 12px 20px; white-space: nowrap;
+    }
+    .btn-accent-jd {
+      background: var(--accent); color: white; border: none;
+      border-radius: 50px; font-family: inherit; font-weight: 600;
+      cursor: pointer; transition: background .2s;
+    }
+    .btn-accent-jd:hover { background: #00b882; }
+    .btn-outline-jd {
+      background: none; border: 1.5px solid rgba(255,255,255,.3);
+      color: white; border-radius: 50px; font-family: inherit; font-weight: 600;
+      cursor: pointer; transition: border-color .2s;
+    }
+    .btn-outline-jd:hover { border-color: rgba(255,255,255,.7); }
+
+    /* Job Detail Body */
+    .jd-body {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 0;
+    }
+
+    .jd-main {
+      padding: 32px 40px;
+      border-right: 1px solid var(--border);
+    }
+
+    .jd-section {
+      background: white;
+      border-radius: 16px;
+      border: 1.5px solid var(--border);
+      border-top: 4px solid var(--accent);
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+    .jd-section h2 {
+      font-family: "Sora", sans-serif;
+      font-size: 20px;
+      color: var(--navy);
+      margin-bottom: 16px;
+    }
+    .jd-section h3 {
+      font-family: "Sora", sans-serif;
+      font-size: 14px;
+      color: var(--navy);
+      margin: 16px 0 8px;
+      padding-left: 10px;
+      border-left: 3px solid var(--accent);
+    }
+    .jd-section p, .jd-section li {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+    .jd-section ul { padding-left: 20px; }
+    .jd-section li { margin-bottom: 6px; }
+
+    .jd-tags-row {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;
+    }
+    .jd-tag {
+      background: var(--surface2);
+      padding: 6px 14px; border-radius: 20px;
+      font-size: 12px; font-weight: 500; color: var(--text);
+    }
+    .jd-tag.green { background: #e9fbf5; color: var(--accent); }
+    .jd-tag.red { background: #fff0f0; color: #e74c3c; }
+
+    /* Sidebar */
+    .jd-sidebar {
+      padding: 28px 24px;
+      background: var(--surface);
+    }
+
+    .jd-apply-box {
+      background: linear-gradient(135deg, var(--navy), #0f2d48);
+      color: white;
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .jd-apply-box h3 {
+      font-family: "Sora", sans-serif;
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+    .jd-apply-box p {
+      font-size: 12px;
+      color: rgba(255,255,255,.6);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+    .jd-apply-btn {
+      width: 100%;
+      background: var(--accent);
+      color: white; border: none;
+      padding: 12px; border-radius: 50px;
+      font-family: inherit; font-size: 14px; font-weight: 700;
+      cursor: pointer; transition: background .2s;
+    }
+    .jd-apply-btn:hover { background: #00b882; }
+
+    .jd-at-glance {
+      background: white;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .jd-at-glance h3 {
+      font-family: "Sora", sans-serif;
+      font-size: 14px;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+    .jd-glance-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .jd-glance-item {
+      text-align: center;
+    }
+    .jd-glance-item strong {
+      display: block;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      font-family: "Sora", sans-serif;
+    }
+    .jd-glance-item span {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+
+    .jd-themes {
+      background: white;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .jd-themes h3 {
+      font-family: "Sora", sans-serif;
+      font-size: 14px;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+    .jd-theme-tags {
+      display: flex; flex-wrap: wrap; gap: 8px;
+    }
+    .jd-theme-tag {
+      padding: 5px 12px; border-radius: 20px;
+      font-size: 12px; font-weight: 500;
+    }
+    .jd-theme-tag.pos { background: #e9fbf5; color: #00a87a; }
+    .jd-theme-tag.neg { background: #fff0f0; color: #e74c3c; }
+
+    /* ============== CONTENT SECTIONS ============== */
+    .section-placeholder {
+      background: white;
+      border-radius: var(--radius);
+      border: 1.5px dashed var(--border);
+      padding: 60px 40px;
+      text-align: center;
+      color: var(--muted);
+    }
+    .section-placeholder .icon { font-size: 48px; margin-bottom: 16px; }
+    .section-placeholder h2 { font-size: 22px; color: var(--text); margin-bottom: 8px; font-family: "Sora", sans-serif; }
+    .section-placeholder p { font-size: 15px; }
+
+    /* ============== COMPANIES PAGE ============== */
+    .companies-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .company-card {
+      background: white;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      text-align: center;
+      transition: all .25s;
+      cursor: pointer;
+    }
+    .company-card:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-2px);
+    }
+    .company-logo {
+      width: 64px; height: 64px;
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; font-weight: 800;
+      font-family: "Sora", sans-serif;
+      margin: 0 auto 12px;
+    }
+    .company-card h3 { font-size: 16px; margin-bottom: 6px; }
+    .company-card p { color: var(--muted); font-size: 13px; margin-bottom: 14px; }
+    .company-badge {
+      display: inline-block;
+      background: var(--accent-light);
+      color: var(--accent);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============== NAVBAR ============== -->
+  <nav>
+    <div class="nav-inner">
+
+      <a href="index.html" class="logo">Talent<span>Hub</span></a>
+
+      <div class="nav-search">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input placeholder="Search jobs, companies..." />
+      </div>
+
+      <div class="nav-links">
+
+        <a href="index.html">Home</a>
+
+        <!-- JOBS mega-menu (hover) -->
+        <div class="nav-item">
+          <button class="nav-btn active" onclick="showSection('jobs-all')">
+            Jobs
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </button>
+
+          <div class="mega-menu">
+
+            <div class="mega-block">
+              <h4>Việc làm</h4>
+              <button class="mega-link" onclick="showSection('jobs-all')">🔍 Tìm việc làm</button>
+              <button class="mega-link" onclick="showSection('jobs-saved')">🚀 Việc làm đã lưu</button>
+              <button class="mega-link" onclick="showSection('jobs-applied')">✅ Đã ứng tuyển</button>
+              <button class="mega-link" onclick="showSection('jobs-recommended')">👍 Việc làm phù hợp</button>
+              <h4 style="margin-top:16px">Công ty</h4>
+              <button class="mega-link" onclick="showSection('companies-list')">🏢 Danh sách công ty</button>
+              <button class="mega-link" onclick="showSection('companies-pro')">🏅 Công ty <span class="tag-pro">Pro</span></button>
+            </div>
+
+            <div class="mega-block">
+              <h4>Theo Vị Trí</h4>
+              <button class="mega-link" onclick="filterJobs('Marketing')">Việc làm Marketing</button>
+              <button class="mega-link" onclick="filterJobs('IT')">Việc làm IT</button>
+              <button class="mega-link" onclick="filterJobs('Design')">Việc làm Design</button>
+              <button class="mega-link" onclick="filterJobs('Data')">Việc làm Data</button>
+              <button class="mega-link" onclick="filterJobs('Kế toán')">Việc làm Kế toán</button>
+              <button class="mega-link" onclick="filterJobs('Telesales')">Việc làm Telesales</button>
+            </div>
+
+            <div class="mega-block">
+              <h4>Theo Lĩnh Vực</h4>
+              <button class="mega-link" onclick="filterJobs('AI')">Việc làm AI</button>
+              <button class="mega-link" onclick="filterJobs('DevOps')">Việc làm DevOps</button>
+              <button class="mega-link" onclick="filterJobs('Product')">Việc làm Product</button>
+              <button class="mega-link" onclick="filterJobs('Security')">Việc làm Security</button>
+              <button class="mega-link" onclick="filterJobs('Giáo dục')">Việc làm Giáo dục</button>
+              <button class="mega-link" onclick="filterJobs('Xây dựng')">Việc làm Xây dựng</button>
+            </div>
+
+          </div>
+        </div>
+
+        <a href="companies.html">Companies</a>
+        <a href="contact.html">Contact</a>
+
+        <a href="#" class="btn btn-outline">Sign In</a>
+        <a href="#" class="btn btn-accent">Get Started</a>
+
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============== TAB BAR ============== -->
+  <div class="tab-bar">
+    <div class="tab-bar-inner">
+      <button class="tab-btn active" data-tab="jobs-all" onclick="showSection('jobs-all')">🔍 Tất cả việc làm</button>
+      <button class="tab-btn" data-tab="jobs-saved" onclick="showSection('jobs-saved')">🚀 Đã lưu</button>
+      <button class="tab-btn" data-tab="jobs-applied" onclick="showSection('jobs-applied')">✅ Đã ứng tuyển</button>
+      <button class="tab-btn" data-tab="jobs-recommended" onclick="showSection('jobs-recommended')">👍 Phù hợp</button>
+      <button class="tab-btn" data-tab="companies-list" onclick="showSection('companies-list')">🏢 Công ty</button>
+      <button class="tab-btn" data-tab="companies-pro" onclick="showSection('companies-pro')">🏅 Công ty Pro</button>
+    </div>
+  </div>
+
+  <!-- ============== MAIN CONTENT ============== -->
+  <main id="main-content"></main>
+
+  <!-- ============== TEMPLATES ============== -->
+
+  <!-- jobs-all: default job listing -->
+  <template id="tpl-jobs-all">
+    <div class="jobs-page page-content">
+      <div class="jobs-header">
+        <h1>Find Your <span>Dream Job</span></h1>
+        <p>Explore thousands of opportunities from top companies.</p>
+      </div>
+
+      <!-- ⭐ FEATURED JOBS SECTION -->
+      <div class="featured-jobs-section">
+        <div class="featured-jobs-heading">
+          <span class="featured-star">⭐</span>
+          <h2>Công việc nổi bật</h2>
+          <span class="featured-label">Featured Jobs</span>
+        </div>
+        <div class="featured-jobs-grid">
+
+          <div class="featured-job-card" onclick="openJobDetail('devops-vng')">
+            <div class="fj-logo" style="background:#ede7f6;color:#6a1b9a;">V</div>
+            <h3 class="fj-title">DevOps Engineer</h3>
+            <p class="fj-company">VNG Corporation</p>
+            <div class="fj-divider"></div>
+            <div class="fj-stats">
+              <div class="fj-stat">
+                <strong>4.3 ⭐</strong>
+                <span>RATING</span>
+              </div>
+              <div class="fj-stat">
+                <strong>30M–50M</strong>
+                <span>SALARY</span>
+              </div>
+              <div class="fj-stat">
+                <strong>89</strong>
+                <span>JOBS</span>
+              </div>
+            </div>
+            <p class="fj-desc">Xây dựng hạ tầng Cloud quy mô lớn, triển khai CI/CD và tối ưu hệ thống phục vụ hàng chục triệu người dùng Zalo, ZaloPay mỗi ngày.</p>
+            <button class="fj-btn">View Job Details</button>
+          </div>
+
+          <div class="featured-job-card" onclick="openJobDetail('frontend-shopee')">
+            <div class="fj-logo" style="background:#e3f2fd;color:#1565c0;">S</div>
+            <h3 class="fj-title">Frontend Developer ReactJS</h3>
+            <p class="fj-company">Shopee Vietnam</p>
+            <div class="fj-divider"></div>
+            <div class="fj-stats">
+              <div class="fj-stat">
+                <strong>4.2 ⭐</strong>
+                <span>RATING</span>
+              </div>
+              <div class="fj-stat">
+                <strong>15M–30M</strong>
+                <span>SALARY</span>
+              </div>
+              <div class="fj-stat">
+                <strong>124</strong>
+                <span>JOBS</span>
+              </div>
+            </div>
+            <p class="fj-desc">Phát triển và tối ưu giao diện người dùng cho nền tảng thương mại điện tử hàng đầu Đông Nam Á với hàng triệu lượt truy cập mỗi ngày.</p>
+            <button class="fj-btn">View Job Details</button>
+          </div>
+
+          <div class="featured-job-card" onclick="openJobDetail('data-momo')">
+            <div class="fj-logo" style="background:#fff8e1;color:#e65100;">M</div>
+            <h3 class="fj-title">Data Analyst</h3>
+            <p class="fj-company">MoMo Fintech</p>
+            <div class="fj-divider"></div>
+            <div class="fj-stats">
+              <div class="fj-stat">
+                <strong>4.1 ⭐</strong>
+                <span>RATING</span>
+              </div>
+              <div class="fj-stat">
+                <strong>20M–35M</strong>
+                <span>SALARY</span>
+              </div>
+              <div class="fj-stat">
+                <strong>67</strong>
+                <span>JOBS</span>
+              </div>
+            </div>
+            <p class="fj-desc">Phân tích dữ liệu giao dịch tài chính, xây dựng dashboard và cung cấp insight chiến lược thúc đẩy tăng trưởng siêu ứng dụng MoMo.</p>
+            <button class="fj-btn">View Job Details</button>
+          </div>
+
+        </div>
+      </div>
+      <!-- END FEATURED JOBS -->
+
+      <div class="jobs-layout">
+        <aside class="jobs-filter">
+          <h3>Search Filters</h3>
+          <div class="filter-group">
+            <h4>Location</h4>
+            <label><input type="radio" name="loc" checked> All</label>
+            <label><input type="radio" name="loc"> Ho Chi Minh</label>
+            <label><input type="radio" name="loc"> Ha Noi</label>
+            <label><input type="radio" name="loc"> Da Nang</label>
+          </div>
+          <div class="filter-group">
+            <h4>Salary</h4>
+            <label><input type="radio" name="sal" checked> All</label>
+            <label><input type="radio" name="sal"> Under 10M</label>
+            <label><input type="radio" name="sal"> 10M – 20M</label>
+            <label><input type="radio" name="sal"> 20M+</label>
+          </div>
+          <div class="filter-group">
+            <h4>Job Type</h4>
+            <label><input type="radio" name="type" checked> All</label>
+            <label><input type="radio" name="type"> Full-time</label>
+            <label><input type="radio" name="type"> Part-time</label>
+            <label><input type="radio" name="type"> Remote</label>
+          </div>
+        </aside>
+        <div class="jobs-list" id="job-cards">
+          <!-- filled by JS -->
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <!-- jobs-saved -->
+  <template id="tpl-jobs-saved">
+    <div class="jobs-page page-content">
+      <div class="jobs-header">
+        <h1>Việc làm <span>đã lưu</span></h1>
+        <p>Những vị trí bạn đã bookmark để ứng tuyển sau.</p>
+      </div>
+      <div class="section-placeholder">
+        <div class="icon">🚀</div>
+        <h2>Chưa có việc làm nào được lưu</h2>
+        <p>Bấm biểu tượng 🔖 trên thẻ việc làm để lưu lại và xem tại đây.</p>
+      </div>
+    </div>
+  </template>
+
+  <!-- jobs-applied -->
+  <template id="tpl-jobs-applied">
+    <div class="jobs-page page-content">
+      <div class="jobs-header">
+        <h1>Việc làm <span>đã ứng tuyển</span></h1>
+        <p>Theo dõi trạng thái đơn ứng tuyển của bạn.</p>
+      </div>
+      <div class="section-placeholder">
+        <div class="icon">✅</div>
+        <h2>Chưa có đơn ứng tuyển nào</h2>
+        <p>Các công việc bạn đã nộp đơn sẽ hiển thị tại đây.</p>
+      </div>
+    </div>
+  </template>
+
+  <!-- jobs-recommended -->
+  <template id="tpl-jobs-recommended">
+    <div class="jobs-page page-content">
+      <div class="jobs-header">
+        <h1>Việc làm <span>phù hợp</span></h1>
+        <p>Được gợi ý dựa trên hồ sơ và kỹ năng của bạn.</p>
+      </div>
+      <div class="section-placeholder">
+        <div class="icon">👍</div>
+        <h2>Hãy hoàn thiện hồ sơ của bạn</h2>
+        <p>Cập nhật kỹ năng và kinh nghiệm để nhận gợi ý việc làm phù hợp hơn.</p>
+      </div>
+    </div>
+  </template>
+
+  <!-- companies-list -->
+  <template id="tpl-companies-list">
+    <div class="jobs-page page-content">
+      <div class="jobs-header">
+        <h1>Danh sách <span>Công ty</span></h1>
+        <p>Khám phá các nhà tuyển dụng hàng đầu đang tuyển dụng.</p>
+      </div>
+      <div class="companies-grid">
+        <div class="company-card">
+          <div class="company-logo" style="background:#fff0f0;color:#e74c3c;">SH</div>
+          <h3>Shopee Vietnam</h3>
+          <p>E-Commerce · 500+ nhân viên</p>
+          <span class="company-badge">12 vị trí đang tuyển</span>
+        </div>
+        <div class="company-card">
+          <div class="company-logo" style="background:#fff8e1;color:#f39c12;">MO</div>
+          <h3>MoMo</h3>
+          <p>Fintech · 300+ nhân viên</p>
+          <span class="company-badge">8 vị trí đang tuyển</span>
+        </div>
+        <div class="company-card">
+          <div class="company-logo" style="background:#e8f4fd;color:#2980b9;">VN</div>
+          <h3>VNG Corporation</h3>
+          <p>Gaming & Tech · 1000+ nhân viên</p>
+          <span class="company-badge">20 vị trí đang tuyển</span>
+        </div>
+        <div class="company-card">
+          <div class="company-logo" style="background:var(--accent-light);color:var(--accent);">TV</div>
+          <h3>Tech Vision</h3>
+          <p>Software · 100+ nhân viên</p>
+          <span class="company-badge">5 vị trí đang tuyển</span>
+        </div>
+        <div class="company-card">
+          <div class="company-logo" style="background:#f3e5f5;color:#8e44ad;">AI</div>
+          <h3>OpenAI Vietnam</h3>
+          <p>AI Research · 50+ nhân viên</p>
+          <span class="company-badge">3 vị trí đang tuyển</span>
+        </div>
+        <div class="company-card">
+          <div class="company-logo" style="background:#e8f5e9;color:#27ae60;">ZL</div>
+          <h3>Zalo Group</h3>
+          <p>Social Tech · 800+ nhân viên</p>
+          <span class="company-badge">15 vị trí đang tuyển</span>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <!-- companies-pro -->
+  <template id="tpl-companies-pro">
+    <div class="jobs-page page-content">
+      <div class="jobs-header">
+        <h1>Công ty <span>Pro</span></h1>
+        <p>Các đối tác tuyển dụng uy tín được xác nhận bởi TalentHub.</p>
+      </div>
+      <div class="section-placeholder">
+        <div class="icon">🏅</div>
+        <h2>Sắp ra mắt</h2>
+        <p>Tính năng Công ty Pro đang được phát triển. Quay lại sớm nhé!</p>
+      </div>
+    </div>
+  </template>
+
+  <script>
+    // ============ DATA ============
+    const ALL_JOBS = [
+      { id:1, logo:'IT', title:'Frontend Developer ReactJS', company:'Tech Vision Company', tags:['ReactJS','Remote','Full-time'], salary:'15M – 30M', field:'IT' },
+      { id:2, logo:'AI', title:'AI Engineer', company:'OpenAI Vietnam', tags:['Python','AI','Hybrid'], salary:'25M – 40M', field:'AI' },
+      { id:3, logo:'DE', title:'UX/UI Designer', company:'Shopee Vietnam', tags:['Figma','Design','Full-time'], salary:'18M – 28M', field:'Design' },
+      { id:4, logo:'DA', title:'Data Analyst', company:'MoMo Fintech', tags:['SQL','Python','Data'], salary:'20M – 35M', field:'Data' },
+      { id:5, logo:'MK', title:'Growth Marketing Manager', company:'Zalo Group', tags:['Marketing','SEO','Full-time'], salary:'22M – 38M', field:'Marketing' },
+      { id:6, logo:'DO', title:'DevOps Engineer', company:'VNG Corporation', tags:['Docker','K8s','DevOps'], salary:'30M – 50M', field:'DevOps' },
+      { id:7, logo:'PM', title:'Product Manager', company:'Tiki Platform', tags:['Agile','Product','Hybrid'], salary:'28M – 45M', field:'Product' },
+      { id:8, logo:'SC', title:'Security Analyst', company:'VNPT Technology', tags:['Cybersec','Security','On-site'], salary:'20M – 32M', field:'Security' },
+    ];
+
+    let currentFilter = null;
+
+    function renderJobCards(jobs) {
+      const container = document.getElementById('job-cards');
+      if (!container) return;
+      container.innerHTML = jobs.map(j => `
+        <div class="job-card">
+          <div class="job-logo">${j.logo}</div>
+          <div class="job-info">
+            <h3>${j.title}</h3>
+            <p>${j.company}</p>
+            <div class="job-tags">${j.tags.map(t=>`<span>${t}</span>`).join('')}</div>
+          </div>
+          <div class="job-action">
+            <strong>${j.salary}</strong>
+            <button class="apply-btn">Apply</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ============ SECTION SWITCHER ============
+    function showSection(sectionId) {
+      const main = document.getElementById('main-content');
+      const tpl = document.getElementById('tpl-' + sectionId);
+      if (!tpl) return;
+
+      // Swap content
+      main.innerHTML = '';
+      const clone = tpl.content.cloneNode(true);
+      main.appendChild(clone);
+
+      // Render job cards if on jobs-all or after filter
+      if (sectionId === 'jobs-all') {
+        const jobs = currentFilter
+          ? ALL_JOBS.filter(j => j.field === currentFilter || j.tags.some(t => t.toLowerCase().includes(currentFilter.toLowerCase())))
+          : ALL_JOBS;
+        renderJobCards(jobs);
+        currentFilter = null;
+      }
+
+      // Update tab bar active state
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === sectionId);
+      });
+
+      // Scroll page to top of content
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function filterJobs(category) {
+      currentFilter = category;
+      showSection('jobs-all');
+      // Update header to show filter context
+      const h1 = document.querySelector('.jobs-header h1');
+      if (h1) h1.innerHTML = `Việc làm <span>${category}</span>`;
+    }
+
+    // ============ JOB DETAIL ============
+    const JOB_DETAILS = {
+      'devops-vng': {
+        logo: 'V', logoBg: '#ede7f6', logoColor: '#6a1b9a',
+        title: 'DevOps Engineer', company: 'VNG Corporation', verified: true,
+        location: 'VNG Campus, Quận 7, TP. HCM',
+        field: 'Gaming · Internet · Cloud',
+        employees: '2,001–5,000 employees',
+        founded: 'Founded 2004',
+        rating: '4.3', stars: '★★★★☆', reviews: 612,
+        recommend: '85%', ceoApproval: '80%',
+        salary: '30M – 50M / tháng',
+        type: 'Full-time', level: 'Senior',
+        openRoles: 89,
+        applyCount: 47,
+        description: `Bạn sẽ là một phần của đội ngũ Infrastructure tại VNG – nơi vận hành hạ tầng phục vụ hơn 70 triệu người dùng Zalo và các sản phẩm công nghệ hàng đầu Việt Nam. Đây là cơ hội để bạn làm việc với hệ thống phân tán quy mô lớn, thực sự giải quyết những bài toán kỹ thuật khó nhằn.`,
+        milestones: [
+          '<strong>Xây dựng & vận hành</strong> hệ thống CI/CD, tự động hóa toàn bộ quy trình deploy lên môi trường staging và production.',
+          '<strong>Quản lý hạ tầng Kubernetes</strong> (1000+ nodes) cho các dịch vụ Zalo, ZaloPay, VNG Cloud.',
+          '<strong>Monitoring & Alerting</strong>: thiết lập hệ thống giám sát với Prometheus, Grafana, ELK Stack.',
+          '<strong>On-call support</strong>: đảm bảo uptime 99.99% cho các dịch vụ critical.',
+          'Tư vấn và hỗ trợ các team Dev trong việc <strong>containerize ứng dụng</strong> và tối ưu resource.',
+        ],
+        requirements: [
+          'Tối thiểu 3 năm kinh nghiệm DevOps / SRE / Infrastructure Engineer.',
+          'Thành thạo Docker, Kubernetes, Helm trong môi trường production thực tế.',
+          'Kinh nghiệm với ít nhất một public cloud: AWS, GCP hoặc Azure.',
+          'Proficient Bash/Python scripting cho automation tasks.',
+          'Hiểu sâu về networking: TCP/IP, DNS, Load Balancing, TLS.',
+          'Kinh nghiệm với Terraform / Ansible là lợi thế lớn.',
+        ],
+        benefits: [
+          '💰 Lương cạnh tranh + review 2 lần/năm, thưởng performance hấp dẫn.',
+          '🏋️ VNG Campus: gym, bể bơi, sân bóng, canteen miễn phí.',
+          '📚 Budget học tập 10M+/năm, hỗ trợ thi chứng chỉ quốc tế (AWS, K8s, etc.).',
+          '💻 MacBook Pro M3 + màn hình 4K + tai nghe ANC premium.',
+          '🏥 Bảo hiểm sức khỏe cao cấp cho bản thân và gia đình.',
+          '🌏 Cơ hội đi công tác Singapore, tham gia hội nghị kỹ thuật quốc tế.',
+        ],
+        themes: { pos: ['Campus Campus', 'Strong AI/Core', 'Free gym/food', 'Stable culture'], neg: ['Process heavy', 'Slow legacy sys'] },
+        glance: { rating: '4.3', reviews: 612, recommend: '85%', openRoles: 89 },
+        tags: ['Docker', 'Kubernetes', 'AWS', 'Terraform', 'Python', 'CI/CD'],
+      },
+      'frontend-shopee': {
+        logo: 'S', logoBg: '#e3f2fd', logoColor: '#1565c0',
+        title: 'Frontend Developer ReactJS', company: 'Shopee Vietnam', verified: true,
+        location: '8 Đường Võ Văn Kiệt, Quận 1, TP. HCM',
+        field: 'E-Commerce · Technology',
+        employees: '5,001–10,000 employees',
+        founded: 'Founded 2015',
+        rating: '4.2', stars: '★★★★☆', reviews: 1284,
+        recommend: '78%', ceoApproval: '75%',
+        salary: '15M – 30M / tháng',
+        type: 'Full-time', level: 'Mid–Senior',
+        openRoles: 124,
+        applyCount: 92,
+        description: `Shopee là nền tảng thương mại điện tử số 1 Đông Nam Á và Đài Loan, phục vụ hàng trăm triệu người dùng. Đội ngũ Frontend tại Shopee Vietnam đóng vai trò then chốt trong việc xây dựng trải nghiệm mua sắm mượt mà, performant và đẹp mắt cho hàng chục triệu người dùng Việt Nam mỗi ngày.`,
+        milestones: [
+          '<strong>Phát triển tính năng</strong> mới trên website Shopee.vn và Shopee App WebView với ReactJS / Next.js.',
+          '<strong>Tối ưu performance</strong>: Core Web Vitals, lazy loading, code splitting, bundle size reduction.',
+          'Xây dựng và maintain <strong>Design System / Component Library</strong> dùng chung cho toàn platform.',
+          '<strong>A/B Testing</strong>: phối hợp với Product & Data team để thử nghiệm và đo lường tính năng mới.',
+          'Review code, mentoring junior developer và đóng góp vào <strong>engineering standards</strong> của team.',
+        ],
+        requirements: [
+          '2+ năm kinh nghiệm Frontend với ReactJS (hooks, context, custom hooks).',
+          'Thành thạo HTML5, CSS3, JavaScript ES6+, TypeScript.',
+          'Hiểu biết về web performance optimization và browser rendering.',
+          'Kinh nghiệm với Webpack, Vite hoặc các bundler hiện đại.',
+          'Quen thuộc với RESTful API và GraphQL.',
+          'Có portfolio hoặc dự án cá nhân ấn tượng là lợi thế.',
+        ],
+        benefits: [
+          '💰 Lương hấp dẫn + thưởng Tết + bonus hiệu suất theo quý.',
+          '🍔 Canteen Shopee miễn phí, đa dạng món ăn mỗi ngày.',
+          '🎮 Khu vực giải trí: bóng bàn, PlayStation, chill zone.',
+          '📱 Máy tính xách tay Macbook + allowance điện thoại.',
+          '🏥 Bảo hiểm sức khỏe PTI cho nhân viên và người thân.',
+          '🚀 Môi trường startup-in-corporate, scale sản phẩm hàng triệu user.',
+        ],
+        themes: { pos: ['Fast-paced', 'Great scale', 'Young team', 'Good perks'], neg: ['High pressure', 'Long hours'] },
+        glance: { rating: '4.2', reviews: 1284, recommend: '78%', openRoles: 124 },
+        tags: ['ReactJS', 'TypeScript', 'Next.js', 'CSS3', 'Webpack', 'GraphQL'],
+      },
+      'data-momo': {
+        logo: 'M', logoBg: '#fff8e1', logoColor: '#e65100',
+        title: 'Data Analyst', company: 'MoMo Fintech', verified: true,
+        location: '136 Trần Phú, Quận 5, TP. HCM',
+        field: 'Fintech · Payments',
+        employees: '1,001–2,000 employees',
+        founded: 'Founded 2010',
+        rating: '4.1', stars: '★★★★☆', reviews: 428,
+        recommend: '80%', ceoApproval: '77%',
+        salary: '20M – 35M / tháng',
+        type: 'Full-time', level: 'Mid-level',
+        openRoles: 67,
+        applyCount: 38,
+        description: `MoMo là siêu ứng dụng tài chính hàng đầu Việt Nam với hơn 31 triệu người dùng. Đội Data tại MoMo phân tích hàng tỷ giao dịch mỗi ngày để đưa ra insight chiến lược, phát hiện gian lận và cá nhân hóa trải nghiệm cho từng người dùng.`,
+        milestones: [
+          '<strong>Phân tích dữ liệu giao dịch</strong> tài chính để tìm patterns, anomalies và cơ hội tăng trưởng.',
+          'Xây dựng và duy trì <strong>Dashboard & Reports</strong> trực quan trên Tableau / Power BI cho C-level.',
+          'Phối hợp với Product team định nghĩa metrics, tracking events và <strong>đánh giá tính năng mới</strong> qua A/B test.',
+          '<strong>Data Pipeline</strong>: viết SQL phức tạp, xử lý dữ liệu lớn trên Spark / BigQuery.',
+          'Trình bày findings và <strong>đề xuất giải pháp</strong> cho các stakeholders cấp cao.',
+        ],
+        requirements: [
+          '1–3 năm kinh nghiệm Data Analyst, Business Analyst hoặc tương đương.',
+          'Thành thạo SQL (subqueries, window functions, CTEs).',
+          'Kinh nghiệm với Python (pandas, numpy, matplotlib) hoặc R.',
+          'Kỹ năng visualize dữ liệu: Tableau, Power BI hoặc Google Data Studio.',
+          'Tư duy phân tích nhạy bén, khả năng storytelling với data.',
+          'Kiến thức về financial metrics, funnel analysis là lợi thế.',
+        ],
+        benefits: [
+          '💰 Lương thỏa thuận theo năng lực + thưởng performance 2–4 tháng lương.',
+          '🎯 Làm việc trực tiếp với dữ liệu hàng triệu người dùng thực.',
+          '🧠 Mentorship từ các Senior Data Scientist và Data Engineer.',
+          '🏥 Bảo hiểm sức khỏe Bảo Minh premium cho toàn gia đình.',
+          '☕ Văn phòng hiện đại, view đẹp, snack bar miễn phí.',
+          '📈 Cơ hội thăng tiến nhanh trong công ty Fintech tăng trưởng mạnh.',
+        ],
+        themes: { pos: ['Great data scale', 'Smart team', 'Fast growth', 'Mentorship'], neg: ['Deadline pressure', 'Fintech complexity'] },
+        glance: { rating: '4.1', reviews: 428, recommend: '80%', openRoles: 67 },
+        tags: ['SQL', 'Python', 'Tableau', 'BigQuery', 'Spark', 'A/B Testing'],
+      },
+    };
+
+    function openJobDetail(jobId) {
+      const job = JOB_DETAILS[jobId];
+      if (!job) return;
+
+      const overlay = document.createElement('div');
+      overlay.className = 'job-detail-overlay';
+      overlay.id = 'job-detail-overlay';
+      overlay.onclick = function(e) { if (e.target === overlay) closeJobDetail(); };
+
+      overlay.innerHTML = `
+        <div class="job-detail-modal">
+          <!-- HERO -->
+          <div class="jd-hero">
+            <button class="jd-close" onclick="closeJobDetail()">✕</button>
+            <div class="jd-breadcrumb">
+              <a onclick="closeJobDetail()">Jobs</a>
+              <span>›</span>
+              <a onclick="closeJobDetail()">${job.company}</a>
+              <span>›</span>
+              <span style="color:rgba(255,255,255,0.8)">${job.title}</span>
+            </div>
+            <div class="jd-profile-row">
+              <div class="jd-logo" style="background:${job.logoBg};color:${job.logoColor}">${job.logo}</div>
+              <div class="jd-info">
+                <div class="jd-title-row">
+                  <h1>${job.title}</h1>
+                  ${job.verified ? '<span class="jd-verified">✔ Verified</span>' : ''}
+                </div>
+                <div class="jd-meta-tags">
+                  <span class="jd-meta-tag">📍 ${job.location}</span>
+                  <span class="jd-meta-tag">💼 ${job.field}</span>
+                  <span class="jd-meta-tag">👥 ${job.employees}</span>
+                  <span class="jd-meta-tag">🏠 ${job.founded}</span>
+                </div>
+                <div class="jd-rating-row">
+                  <div>
+                    <div class="jd-rating-big">${job.rating}</div>
+                    <div class="jd-stars">${job.stars}</div>
+                    <div class="jd-rating-meta">Based on ${job.reviews} reviews</div>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:6px">
+                    <div class="jd-rec-stat"><strong>${job.recommend}</strong> recommend to a friend</div>
+                    <div class="jd-rec-stat"><strong style="color:var(--accent)">${job.ceoApproval}</strong> positive CEO approval</div>
+                  </div>
+                </div>
+              </div>
+              <div class="jd-hero-cta">
+                <button class="btn jd-apply-btn" style="background:var(--accent);color:white;border:none;border-radius:50px;font-family:inherit;font-weight:600;cursor:pointer;padding:12px 20px;font-size:14px;display:flex;align-items:center;gap:8px;" onclick="alert('Applied! 🎉')">
+                  ✏️ Apply Now
+                </button>
+                <button class="btn btn-outline-jd" style="display:flex;align-items:center;gap:8px;">
+                  💼 View All Jobs (${job.glance.openRoles})
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- BODY -->
+          <div class="jd-body">
+            <div class="jd-main">
+
+              <!-- About -->
+              <div class="jd-section">
+                <h2>Về vị trí ${job.title}</h2>
+                <p>${job.description}</p>
+
+                <h3>Nhiệm vụ chính</h3>
+                <ul>${job.milestones.map(m => `<li>${m}</li>`).join('')}</ul>
+
+                <h3>Yêu cầu ứng viên</h3>
+                <ul>${job.requirements.map(r => `<li>${r}</li>`).join('')}</ul>
+
+                <h3>Quyền lợi & Phúc lợi</h3>
+                <ul>${job.benefits.map(b => `<li>${b}</li>`).join('')}</ul>
+
+                <h3>Kỹ năng yêu cầu</h3>
+                <div class="jd-tags-row">
+                  ${job.tags.map(t => `<span class="jd-tag green">${t}</span>`).join('')}
+                  <span class="jd-tag">${job.type}</span>
+                  <span class="jd-tag">${job.level}</span>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- SIDEBAR -->
+            <div class="jd-sidebar">
+              <div class="jd-apply-box">
+                <h3>Apply for this role</h3>
+                <p>Join ${job.applyCount}+ applicants who already applied this week</p>
+                <button class="jd-apply-btn" onclick="alert('Applied! 🎉')">🚀 Apply Now</button>
+              </div>
+
+              <div class="jd-at-glance">
+                <h3>Job at a Glance</h3>
+                <div class="jd-glance-grid">
+                  <div class="jd-glance-item">
+                    <strong>${job.glance.rating}</strong>
+                    <span>Overall Rating</span>
+                  </div>
+                  <div class="jd-glance-item">
+                    <strong>${job.glance.reviews}</strong>
+                    <span>Total Reviews</span>
+                  </div>
+                  <div class="jd-glance-item">
+                    <strong>${job.glance.recommend}</strong>
+                    <span>Recommend</span>
+                  </div>
+                  <div class="jd-glance-item">
+                    <strong>${job.glance.openRoles}</strong>
+                    <span>Open Roles</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="jd-themes">
+                <h3>Common Themes</h3>
+                <div class="jd-theme-tags">
+                  ${job.themes.pos.map(t => `<span class="jd-theme-tag pos">✓ ${t}</span>`).join('')}
+                  ${job.themes.neg.map(t => `<span class="jd-theme-tag neg">✗ ${t}</span>`).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.body.appendChild(overlay);
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeJobDetail() {
+      const overlay = document.getElementById('job-detail-overlay');
+      if (overlay) overlay.remove();
+      document.body.style.overflow = '';
+    }
+
+    // ============ INIT ============
+    showSection('jobs-all');
+  </script>
+
+</body>
+</html>

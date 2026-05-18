@@ -1220,3 +1220,90 @@ footer {
         display: none;
     }
 }
+/* ===== FIX MENU KHÔNG BỊ MẤT KHI RÊ CHUỘT ===== */
+
+.jobs-menu {
+  position: relative;
+  height: 80px;
+  display: flex;
+  align-items: center;
+}
+
+.jobs-menu > a {
+  height: 80px;
+  display: flex;
+  align-items: center;
+}
+
+.mega-menu {
+  position: absolute;
+  top: 80px;
+  right: -420px;
+
+  width: 860px;
+  max-width: calc(100vw - 40px);
+
+  background: white;
+  border: 1px solid #e5edf5;
+  border-radius: 0 0 24px 24px;
+  box-shadow: 0 24px 60px rgba(6, 20, 33, 0.18);
+
+  padding: 22px;
+
+  display: none;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 18px;
+
+  z-index: 9999;
+}
+
+.jobs-menu:hover .mega-menu {
+  display: grid;
+}
+
+.mega-menu:hover {
+  display: grid;
+}
+
+.mega-block {
+  background: #f8fafc;
+  border-radius: 20px;
+  padding: 22px;
+}
+
+.mega-block h4 {
+  color: #8b98a7;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.mega-block a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  text-decoration: none;
+  color: #25364a;
+
+  padding: 12px;
+  border-radius: 14px;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  transition: 0.25s;
+}
+
+.mega-block a:hover {
+  background: #e9fbf5;
+  color: #00c896;
+  transform: translateX(4px);
+}
+
+.mega-block span {
+  background: #ffb020;
+  color: white;
+  padding: 3px 8px;
+  border-radius: 20px;
+  font-size: 12px;
+}
